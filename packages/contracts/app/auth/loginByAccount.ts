@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CaptchaParamsSchema } from '../captcha/schema.js'
+import { CaptchaParamsSchema } from '../captcha/captchaParams.js'
 
 /** 单 token 登录凭证；expiresAt 表示滑动过期后的当前过期时间。 */
 export const AuthSessionResultSchema = z.object({
