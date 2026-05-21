@@ -1,13 +1,13 @@
 import { z } from 'zod'
-import { LoginByAccountInputSchema, type ILoginOutput } from './loginByAccount.js'
+import { LoginByAccountParamsSchema, type IAuthSessionResult } from './loginByAccount.js'
 
-export const RegisterByAccountInputSchema = LoginByAccountInputSchema.extend({
+export const RegisterByAccountParamsSchema = LoginByAccountParamsSchema.extend({
   nickname: z.string().min(1),
   email: z.string().optional(),
   phone: z.string().optional(),
 })
 
-export type IRegisterByAccountInput = z.infer<typeof RegisterByAccountInputSchema>
+export type IRegisterByAccountParams = z.infer<typeof RegisterByAccountParamsSchema>
 
 /** 注册并直接创建单 token session。 */
-export type registerByAccount = (data: IRegisterByAccountInput) => Promise<ILoginOutput>
+export type registerByAccount = (params: IRegisterByAccountParams) => Promise<IAuthSessionResult>

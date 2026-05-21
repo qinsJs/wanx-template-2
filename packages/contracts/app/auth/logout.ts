@@ -1,10 +1,10 @@
 import { z } from 'zod'
 
-export const TokenInputSchema = z.object({
+export const LogoutParamsSchema = z.object({
   token: z.string().min(1),
 })
 
-export type ITokenInput = z.infer<typeof TokenInputSchema>
+export type ILogoutParams = z.infer<typeof LogoutParamsSchema>
 
 /** 登出当前 token。 */
-export type logout = (token: string) => Promise<null>
+export type logout = (params: ILogoutParams) => Promise<null>

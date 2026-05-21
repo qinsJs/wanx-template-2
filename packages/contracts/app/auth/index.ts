@@ -4,20 +4,18 @@ import type { logout } from './logout.js'
 import type { registerByAccount } from './registerByAccount.js'
 
 export {
-  AuthTokenOutputSchema,
-  LoginByAccountInputSchema,
-  LoginOutputSchema,
-  type IAuthTokenOutput,
-  type ILoginByAccountInput,
-  type ILoginOutput,
+  AuthSessionResultSchema,
+  LoginByAccountParamsSchema,
+  type IAuthSessionResult,
+  type ILoginByAccountParams,
   type loginByAccount,
 } from './loginByAccount.js'
 export {
-  RegisterByAccountInputSchema,
-  type IRegisterByAccountInput,
+  RegisterByAccountParamsSchema,
+  type IRegisterByAccountParams,
   type registerByAccount,
 } from './registerByAccount.js'
-export { TokenInputSchema, type ITokenInput, type logout } from './logout.js'
+export { LogoutParamsSchema, type ILogoutParams, type logout } from './logout.js'
 
 export interface IAuthAction {
   loginByAccount: loginByAccount
