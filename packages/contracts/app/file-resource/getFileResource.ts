@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { IFileResourceResult } from './fileResourceResult.js'
+import type { IFileResourceResult } from './types.js'
 
 export const GetFileResourceParamsSchema = z.object({
   id: z.string(),

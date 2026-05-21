@@ -3,8 +3,6 @@ import { LoginByAccountParamsSchema, type IAuthSessionResult } from './loginByAc
 
 export const RegisterByAccountParamsSchema = LoginByAccountParamsSchema.extend({
   nickname: z.string().min(1),
-  email: z.string().optional(),
-  phone: z.string().optional(),
 })
 
 export type IRegisterByAccountParams = z.infer<typeof RegisterByAccountParamsSchema>

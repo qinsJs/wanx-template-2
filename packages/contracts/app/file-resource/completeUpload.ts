@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { IFileResourceResult } from './fileResourceResult.js'
+import type { IFileResourceResult } from './types.js'
 import { FileResourceTypeSchema } from './types.js'
 
 /** 前端上传完成后，向后端确认并创建系统文件资源。 */
