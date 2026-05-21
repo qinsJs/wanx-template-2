@@ -1,0 +1,5 @@
+packages:
+  - "frontend/*"
+  - "backend/*"
+  # all packages in direct subdirs of packages/
+  - "packages/*"
