@@ -2,9 +2,10 @@ import type { IHttpRoute } from '../../transport/http/types.js'
 import type { getCaptcha } from './getCaptcha.js'
 import type { verifyCaptcha } from './verifyCaptcha.js'
 
-export { CaptchaParamsSchema, type ICaptchaParams } from './captchaParams.js'
 export { CaptchaResultSchema, type ICaptchaResult, type getCaptcha } from './getCaptcha.js'
 export {
+  CaptchaParamsSchema,
+  type ICaptchaParams,
   VerifyCaptchaResultSchema,
   type IVerifyCaptchaResult,
   type verifyCaptcha,
