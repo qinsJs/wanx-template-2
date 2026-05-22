@@ -34,9 +34,9 @@ sequenceDiagram
 
     FE->>API: createUploadToken(filename, size, mimeType, sha256)
     API->>DB: findBySha256(sha256)
-    alt file exists
+    alt 文件存在
         API-->>FE: return existing FileResource
-    else need upload
+    else 需要上传
         API->>OSS: createUploadToken(objectKey, mimeType, size)
         API->>Redis: save UploadSession
         API-->>FE: return UploadSession + UploadToken
