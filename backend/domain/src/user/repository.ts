@@ -1,0 +1,25 @@
+export interface IUserModel {
+    id: string
+    email: string
+    phone: string
+    nickname: string
+    avatarResourceId: string
+    createdAt: string
+    updatedAt: string
+}
+
+export interface ICreateUserData {
+    nickname: string
+    email?: string
+    phone?: string
+}
+
+export interface IUserRepository {
+    create(data: ICreateUserData): Promise<IUserModel>
+    getById(id: string): Promise<IUserModel | null>
+    getByEmail(email: string): Promise<IUserModel | null>
+    getByPhone(phone: string): Promise<IUserModel | null>
+    update(model: IUserModel): Promise<IUserModel | null>
+    deleteById(id: string): Promise<void>
+
+}

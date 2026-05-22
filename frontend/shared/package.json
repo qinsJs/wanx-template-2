@@ -1,0 +1,26 @@
+{
+  "name": "frontend-shared",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./util": "./src/util/index.ts",
+    "./components": "./src/components/index.ts",
+    "./composables": "./src/composables/index.ts",
+    "./http": "./src/http/index.ts",
+    "./error": "./src/error/index.ts"
+  },
+  "peerDependencies": {
+    "axios": "^1.13.5",
+    "vue": "^3.5.0",
+    "vue-router": "^5.0.0"
+  },
+  "devDependencies": {
+    "axios": "^1.13.5",
+    "typescript": "~5.9.3",
+    "vue": "^3.5.27",
+    "vue-router": "^5.0.6"
+  },
+  "sideEffects": false
+}
