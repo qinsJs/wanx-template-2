@@ -1,0 +1,76 @@
+import { env } from '#/config/env'
+
+export type DatabaseDriver = 'sqlite' | 'pg'
+
+function readDatabaseDriver(value: string | undefined): DatabaseDriver {
+    if (value === 'sqlite' || value === 'pg') return value
+    return 'sqlite'
+}
+
+export type FileResourceDriver = 'alioss' | 'local'
+function readFileResourceDriver(value: string | undefined): FileResourceDriver {
+    if (value === 'alioss' || value === 'local') return value
+    return 'local'
+}
+
+const name = 'wanx-template-2'
+
+export const config = {
+    /** 代号会影响 redis key 前缀 */
+    name,
+    server: {
+        port: 52611,
+        apiPrefix: '/api',
+    },
+    redis: {
+        url: env.redisUrl,
+        socket: {
+            host: env.redisHost ?? '127.0.0.1',
+            port: env.redisPort ?? 6379,
+        },
+        username: env.redisUsername,
+        password: env.redisPassword,
+        database: env.redisDatabase ?? 0,
+    },
+    database: {
+        driver: readDatabaseDriver(env.dbDriver),
+        pg: {
+            url: env.databaseUrl,
+        },
+        sqlite: {
+            file: env.sqliteFile ?? './db.sqlite',
+        },
+    },
+    fileResource: {
+        driver: readFileResourceDriver(env.fileResourceDriver),
+        maxUploadSize: 1024 * 1024 * 10, // 10MB
+        alioss: {
+            accessKeyId: env.aliossAccessKeyId,
+            accessKeySecret: env.aliossAccessKeySecret,
+
+            public: {
+                uploadDir: name + '/open',
+                bucket: env.aliossPublicBucket,
+                endpoint: env.aliossPublicEndpoint,
+                cdnDomain: env.aliossPublicCdnDomain,
+            },
+            private: {
+                uploadDir: name + '/protect',
+                bucket: env.aliossPrivateBucket,
+                endpoint: env.aliossPrivateEndpoint,
+                cdnDomain: env.aliossPrivateCdnDomain,
+                cdnAuthKey: env.aliossPrivateCdnAuthKey,
+            },
+
+        },
+        local: {
+            basePath: './uploads',
+        },
+    },
+    captcha: {
+        ttlSeconds: 300,
+        size: 4,
+        noise: 3,
+    },
+
+}

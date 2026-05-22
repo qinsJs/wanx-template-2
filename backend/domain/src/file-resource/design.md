@@ -55,9 +55,9 @@ UploadSession 把“上传行为”与“文件资源”解耦
 
 UploadSession 本质是一次临时上传
 
-一些可能
+为什么需要 UploadSession？
 
 - 用户拿到 token 并不上传
 - 上传并不一定成功
-- completeUpload 时无法验证用户信息（）
+- completeUpload 时无法验证用户信息
 - 没有生命周期，token 会一直有效
