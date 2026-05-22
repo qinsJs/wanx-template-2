@@ -1,8 +1,10 @@
 export interface IAuthModel {
     id: string
     userId: string
+
     account: string
-    password: string
+    passwordHash: string
+
     createdAt: string
     updatedAt: string
 }

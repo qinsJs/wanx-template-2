@@ -20,6 +20,13 @@
       "import": "./src/admin/index.ts"
     }
   },
+  "imports": {
+    "#/*": {
+      "types": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
