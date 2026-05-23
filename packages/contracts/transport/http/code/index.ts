@@ -1,5 +1,5 @@
-import { AUTH_RESP_CODE } from "./auth";
-import { COMMON_RESP_CODE } from "./common";
+import { AUTH_RESP_CODE } from './auth.js'
+import { COMMON_RESP_CODE } from './common.js'
 
 export const RESP_CODE = {
     ...COMMON_RESP_CODE,

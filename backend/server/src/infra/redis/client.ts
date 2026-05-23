@@ -1,5 +1,5 @@
 import { createClient } from 'redis'
-import { config } from '#/config/index'
+import { config } from '#/config/index.js'
 
 export type RedisClient = ReturnType<typeof createClient>
 

@@ -1,9 +1,8 @@
-import type { IBasicModel } from "#/model/basic"
+import type { IBasicModel } from "#/model/basic.js"
 
 export interface IAuthModel extends IBasicModel {
     id: string
     userId: string
-
     account: string
     passwordHash: string
 }

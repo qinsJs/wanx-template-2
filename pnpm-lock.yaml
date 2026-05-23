@@ -22,7 +22,7 @@ importers:
       '@libsql/client':
         specifier: ^0.15.15
         version: 0.15.15
-      domain:
+      '@wanx/domain':
         specifier: workspace:*
         version: link:../domain
       drizzle-orm:
@@ -50,12 +50,12 @@ importers:
       '@hono/zod-validator':
         specifier: ^0.8.0
         version: 0.8.0(hono@4.12.21)(zod@4.4.3)
-      contracts:
-        specifier: ^0.4.0
-        version: 0.4.0
-      domain:
+      '@wanx/domain':
         specifier: workspace:*
         version: link:../domain
+      contracts:
+        specifier: workspace:*
+        version: link:../../packages/contracts
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
@@ -105,9 +105,19 @@ importers:
 
   packages/contracts:
     dependencies:
+      '@wanx/domain':
+        specifier: workspace:*
+        version: link:../../backend/domain
       zod:
         specifier: ^4.4.3
         version: 4.4.3
+    devDependencies:
+      '@types/node':
+        specifier: ^25.9.1
+        version: 25.9.1
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
 
 packages:
 
@@ -791,9 +801,6 @@ packages:
   '@vue/shared@3.5.34':
     resolution: {integrity: sha512-24uqU4OIiX29ryC3MeWid/Xf2fa2EFRUVLb77nRhk+UrTVrh/XiGtFAFmJBAtBRbjwNdsPRP+jj/OL27Eg1NDA==}
 
-  JSV@3.5.0:
-    resolution: {integrity: sha512-Pf3yCqcNQ2B+VaTA0Gr2pvvjNxaSTEM+H1WTHIcVGOT6sAqtnHgUXF2Eav5Q89jEXBMpo365gOYqlJ/Aa7PuIQ==}
-
   acorn@8.16.0:
     resolution: {integrity: sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==}
     engines: {node: '>=0.4.0'}
@@ -844,10 +851,6 @@ packages:
 
   confbox@0.2.4:
     resolution: {integrity: sha512-ysOGlgTFbN2/Y6Cg3Iye8YKulHw+R2fNXHrgSmXISQdMnomY6eNDprVdW9R5xBguEqI954+S6709UyiO7B+6OQ==}
-
-  contracts@0.4.0:
-    resolution: {integrity: sha512-1VdEcGnt4Dk+G/mccfIJYuJZ52uIYMSSBfdQiXXuIhP8e1dNnUima7p9XBzGH+xgX2N88oS3bmeEj2DVTWk/4Q==}
-    engines: {node: '>= 0.6.0'}
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
@@ -1260,10 +1263,6 @@ packages:
   unplugin@3.0.0:
     resolution: {integrity: sha512-0Mqk3AT2TZCXWKdcoaufeXNukv2mTrEZExeXlHIOZXdqYoHHr4n51pymnwV8x2BOVxwXbK2HLlI7usrqMpycdg==}
     engines: {node: ^20.19.0 || >=22.12.0}
-
-  validator@0.2.9:
-    resolution: {integrity: sha512-oJX8zS3BwKwvW+PD+z+B250JzoLVyhwpqUQ8mRen/eAVGAZOmA/178UY0oTV8TL8+xQ/v3Ev1QqOm9RqKyYLDg==}
-    engines: {node: '>=0.2.2'}
 
   vue-router@5.0.7:
     resolution: {integrity: sha512-dqfk8kvRbCutmCOCj/XLDqDEYxc1wBdAOGLuVy5M93ifYMsBd5fIjfaPN4tQAbxr5IprdBDIox1gr4wYyOx/SA==}
@@ -1789,8 +1788,6 @@ snapshots:
 
   '@vue/shared@3.5.34': {}
 
-  JSV@3.5.0: {}
-
   acorn@8.16.0: {}
 
   agent-base@6.0.2:
@@ -1843,11 +1840,6 @@ snapshots:
   confbox@0.1.8: {}
 
   confbox@0.2.4: {}
-
-  contracts@0.4.0:
-    dependencies:
-      JSV: 3.5.0
-      validator: 0.2.9
 
   csstype@3.2.3: {}
 
@@ -2220,8 +2212,6 @@ snapshots:
       '@jridgewell/remapping': 2.3.5
       picomatch: 4.0.4
       webpack-virtual-modules: 0.6.2
-
-  validator@0.2.9: {}
 
   vue-router@5.0.7(@vue/compiler-sfc@3.5.34)(vue@3.5.34(typescript@5.9.3)):
     dependencies:

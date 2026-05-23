@@ -16,8 +16,8 @@
   "dependencies": {
     "@hono/node-server": "^1.19.14",
     "@hono/zod-validator": "^0.8.0",
-    "contracts": "^0.4.0",
-    "domain": "workspace:*",
+    "contracts": "workspace:*",
+    "@wanx/domain": "workspace:*",
     "dotenv": "^17.4.2",
     "hono": "^4.12.21",
     "redis": "^5.12.1",

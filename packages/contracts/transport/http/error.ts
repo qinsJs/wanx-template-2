@@ -1,4 +1,4 @@
-import { IResp } from "./dto";
+import type { IResp } from './dto.js'
 
 export class RespError extends Error {
     constructor(

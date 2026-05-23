@@ -1,4 +1,5 @@
 {
+  "include": ["app/**/*.ts", "transport/**/*.ts", "index.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "module": "NodeNext",
@@ -8,10 +9,6 @@
     "noEmit": true,
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": true,
-    "lib": ["ES2022", "DOM"],
-    "paths": {
-      "#/*": ["./src/*.ts"]
-    }
+    "lib": ["ES2022", "DOM"]
   },
-  "include": ["src/**/*.ts"]
 }

@@ -3,38 +3,40 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "import": "./src/index.ts"
+      "types": "./index.ts",
+      "import": "./index.ts"
     },
     "./package.json": "./package.json",
     "./app": {
-      "types": "./src/app/index.ts",
-      "import": "./src/app/index.ts"
+      "types": "./app/index.ts",
+      "import": "./app/index.ts"
     },
-    "./admin": {
-      "types": "./src/admin/index.ts",
-      "import": "./src/admin/index.ts"
-    }
-  },
-  "imports": {
-    "#/*": {
-      "types": "./src/*.ts",
-      "development": "./src/*.ts",
-      "default": "./dist/*.js"
+    "./app/user": {
+      "types": "./app/user/index.ts",
+      "import": "./app/user/index.ts"
+    },
+    "./app/file-resource": {
+      "types": "./app/file-resource/index.ts",
+      "import": "./app/file-resource/index.ts"
     }
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "type-check": "tsc -p tsconfig.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.28.1",
   "dependencies": {
+    "@wanx/domain": "workspace:*",
     "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^5.8.3"
   }
 }

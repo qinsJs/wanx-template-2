@@ -1,14 +1,14 @@
-import { IHttpRoute } from '../../transport/http/types.js'
-import { completeUpload } from './completeUpload.js'
-import { createUploadToken } from './createUploadToken.js'
-import { getFileResource } from './getFileResource.js'
+import type { IHttpRoute } from '../../transport/http/types.js'
+import type { completeUpload } from './completeUpload.js'
+import type { createUploadToken } from './createUploadToken.js'
+import type { getFileResource } from './getFileResource.js'
 
-export * from './types.js'
 export * from './types.js'
 export * from './createUploadToken.js'
 export * from './completeUpload.js'
 export * from './abortUpload.js'
 export * from './getFileResource.js'
+
 
 export interface IFileResourceAction {
   createUploadToken: createUploadToken

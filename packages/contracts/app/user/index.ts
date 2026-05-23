@@ -8,6 +8,7 @@ export {
   type IUpdateUserInfoParams,
   type updateUserInfo,
 } from './updateUserInfo.js'
+export { toUserResult } from './mappers.js'
 
 export interface IUserAction {
   getUserInfo: getUserInfo
