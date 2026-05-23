@@ -1,4 +1,5 @@
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { basicSchema } from './basic.js'
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
@@ -8,8 +9,7 @@ export const users = sqliteTable('users', {
   email: text('email'),
   phone: text('phone'),
 
-  createdAt: text('created_at').notNull(),
-  updatedAt: text('updated_at').notNull(),
+  ...basicSchema
 })
 
 export type SqliteUserRow = typeof users.$inferSelect

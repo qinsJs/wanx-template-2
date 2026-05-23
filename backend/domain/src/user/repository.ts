@@ -1,4 +1,6 @@
-export interface IUserModel {
+import type { IBasicModel } from "#/model/basic"
+
+export interface IUserModel extends IBasicModel {
     id: string
     avatarResourceId: string | null
     nickname: string
@@ -6,8 +8,7 @@ export interface IUserModel {
     email: string | null
     phone: string | null
 
-    createdAt: string
-    updatedAt: string
+
 }
 
 export interface ICreateUserData {

@@ -11,6 +11,13 @@
     },
     "./package.json": "./package.json"
   },
+  "imports": {
+    "#/*": {
+      "types": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "scripts": {
     "type-check": "tsc -p tsconfig.json"
   },

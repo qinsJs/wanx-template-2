@@ -1,12 +1,11 @@
-export interface IAuthModel {
+import type { IBasicModel } from "#/model/basic"
+
+export interface IAuthModel extends IBasicModel {
     id: string
     userId: string
 
     account: string
     passwordHash: string
-
-    createdAt: string
-    updatedAt: string
 }
 
 export interface ICreateAuthData {
