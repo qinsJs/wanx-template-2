@@ -72,5 +72,8 @@ export const config = {
         size: 4,
         noise: 3,
     },
+    auth: {
+        sessionTtlSeconds: 60 * 60 * 24 * 7,
+    },
 
 }

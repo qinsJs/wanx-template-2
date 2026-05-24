@@ -18,6 +18,7 @@
     "@hono/zod-validator": "^0.8.0",
     "contracts": "workspace:*",
     "@wanx/domain": "workspace:*",
+    "drizzle-sqlite": "workspace:*",
     "dotenv": "^17.4.2",
     "hono": "^4.12.21",
     "redis": "^5.12.1",
