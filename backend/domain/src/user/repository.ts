@@ -1,4 +1,4 @@
-import type { IBasicModel } from "#/model/basic.js"
+import type { IBasicModel } from "../model/basic.js"
 
 export interface IUserModel extends IBasicModel {
     id: string
