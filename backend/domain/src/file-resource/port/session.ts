@@ -1,4 +1,4 @@
-import type { UploadSessionStatus, FileResourceScene, FileResourceVisibility, FileResourceProvider, FileResourceType } from "./vocabulary.js"
+import type { UploadSessionStatus, FileResourceScene, FileResourceVisibility, FileResourceProvider, FileResourceType } from "../vocabulary.js"
 
 export interface IUploadSessionModel {
   id: string

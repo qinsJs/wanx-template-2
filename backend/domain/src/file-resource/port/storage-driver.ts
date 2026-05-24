@@ -1,4 +1,4 @@
-import type { FileResourceProvider } from './vocabulary.js'
+import type { FileResourceProvider } from '../vocabulary.js'
 
 export interface PutObjectParams {
   objectKey: string
@@ -39,9 +39,11 @@ export interface HeadObjectResult {
 
 /** 文件存储驱动接口，如阿里云、腾讯云、华为云、MinIO、本地存储等。 */
 export interface IStorageDriver {
+
+  createUploadToken(input: CreateUploadTokenParams): Promise<UploadTokenResult>
+
   putObject(input: PutObjectParams): Promise<PutObjectResult>
   deleteObject(key: string): Promise<void>
   getObjectUrl(key: string): Promise<string>
   headObject(objectKey: string): Promise<HeadObjectResult | null>
-  createUploadToken(input: CreateUploadTokenParams): Promise<UploadTokenResult>
 }

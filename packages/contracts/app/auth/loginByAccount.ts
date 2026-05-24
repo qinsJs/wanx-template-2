@@ -3,8 +3,6 @@ import { z } from 'zod'
 /** 单 token 登录凭证；expiresAt 表示滑动过期后的当前过期时间。 */
 export const AuthSessionResultSchema = z.object({
   token: z.string(),
-  expiresAt: z.string(),
-  absoluteExpiresAt: z.string(),
 })
 
 export const LoginByAccountParamsSchema = z.object({

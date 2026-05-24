@@ -1,5 +1,3 @@
-
-
 export interface IAuthSession {
     /**
      * session id，通常是 uuid
@@ -40,8 +38,7 @@ export interface IAuthSession {
     /**
      * 最后活跃时间
      */
-    // lastActiveAt: number
-
+    // lastActiveAt: number 
 }
 
 
@@ -50,7 +47,7 @@ export interface IAuthSessionStore {
 
     get(sessionId: string): Promise<IAuthSession | null>
 
-    refresh(sessionId: string, expireAt: number): Promise<void>
+    // refresh(sessionId: string, expireAt: number): Promise<void>
 
     delete(sessionId: string): Promise<void>
 
