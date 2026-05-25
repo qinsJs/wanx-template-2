@@ -17,6 +17,12 @@ export function createSqliteDatabase(filename: string) {
     return drizzle(client, { schema })
 }
 
+export function createSqliteContext(filename: string) {
+    const client = createSqliteClient(filename)
+    const db = drizzle(client, { schema })
+    return { client, db }
+}
+
 
 
 

@@ -19,6 +19,7 @@
     "contracts": "workspace:*",
     "@wanx/domain": "workspace:*",
     "drizzle-sqlite": "workspace:*",
+    "drizzle-orm": "^0.44.7",
     "dotenv": "^17.4.2",
     "hono": "^4.12.21",
     "redis": "^5.12.1",
