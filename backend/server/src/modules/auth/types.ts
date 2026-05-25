@@ -1,9 +1,9 @@
 import type {
   IAuthSessionStore,
   IAuthUserRepository,
+  IAuthUserUnitOfWork,
 } from '@wanx/domain'
 import type { CaptchaModuleFacade } from '#/modules/captcha/types.js'
-import type { UserModuleFacade } from '#/modules/user/types.js'
 
 export interface AuthUseCases {
   loginByAccount: import('contracts').loginByAccount
@@ -12,9 +12,9 @@ export interface AuthUseCases {
 
 export interface AuthModuleDeps {
   authRepo: IAuthUserRepository
+  authUserUnitOfWork: IAuthUserUnitOfWork
   sessionStore: IAuthSessionStore
   captchaFacade: CaptchaModuleFacade
-  userFacade: UserModuleFacade
   sessionTtlSeconds: number
 }
 

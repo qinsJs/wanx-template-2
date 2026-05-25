@@ -1,18 +1,17 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
-import type { IAuthUserRepository } from '@wanx/domain'
+import type { IAuthUserRepository, IAuthUserUnitOfWork } from '@wanx/domain'
 import type { RedisClient } from '#/infra/redis/client.js'
 import type { CaptchaModule } from '#/modules/captcha/module.js'
 import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
 import { registerAuthRoutes } from '#/modules/auth/routes.js'
 import type { AuthModuleDeps, AuthUseCases } from '#/modules/auth/types.js'
 import { createAuthUseCases } from '#/modules/auth/use-cases/create-use-cases.js'
-import type { UserModule } from '#/modules/user/module.js'
 
 export interface AuthModuleOptions {
   redis: RedisClient
   authRepo: IAuthUserRepository
-  userModule: UserModule
+  authUserUnitOfWork: IAuthUserUnitOfWork
   captchaModule: CaptchaModule
   redisKeyPrefix: string
   sessionTtlSeconds: number
@@ -37,9 +36,9 @@ export class AuthModule implements ServerModule {
   async setup(): Promise<void> {
     this.moduleDeps = {
       authRepo: this.options.authRepo,
+      authUserUnitOfWork: this.options.authUserUnitOfWork,
       sessionStore: new RedisAuthSessionStore(this.options.redis, this.options.redisKeyPrefix),
       captchaFacade: this.options.captchaModule.captchaFacade,
-      userFacade: this.options.userModule.userFacade,
       sessionTtlSeconds: this.options.sessionTtlSeconds,
     }
 

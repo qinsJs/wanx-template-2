@@ -10,6 +10,13 @@ function createDatabase(client: SqliteClient) {
 
 export type SqliteDatabase = ReturnType<typeof createDatabase>
 
+export type SqliteTransaction = Parameters<
+  Parameters<SqliteDatabase['transaction']>[0]
+>[0]
+
+/** 根 db 或 transaction 回调内的 tx，Repository 均可使用。 */
+export type SqliteDbExecutor = SqliteDatabase | SqliteTransaction
+
 export interface SqliteDatabaseContext {
   readonly client: SqliteClient
   readonly db: SqliteDatabase

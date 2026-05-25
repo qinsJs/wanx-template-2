@@ -1,6 +1,6 @@
 import { serve } from '@hono/node-server'
 import type { IAppRepositories } from '@wanx/domain'
-import { createRepositories, createSqliteDatabaseContext } from 'drizzle-sqlite'
+import { createRepositories, createSqliteDatabaseContext, createAuthUserUnitOfWork } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
 import { connectRedis, disconnectRedis } from '#/infra/redis/index.js'
@@ -14,6 +14,7 @@ if (config.database.driver !== 'sqlite') {
 
 const database = createSqliteDatabaseContext(config.database.sqlite.file)
 const repos: IAppRepositories = createRepositories(database.db)
+const authUserUnitOfWork = createAuthUserUnitOfWork(database.db)
 const redis = await connectRedis()
 
 const captchaModule = createCaptchaModule({
@@ -25,7 +26,7 @@ const userModule = createUserModule(repos)
 const authModule = createAuthModule({
   redis,
   authRepo: repos.authUserRepo,
-  userModule,
+  authUserUnitOfWork,
   captchaModule,
   redisKeyPrefix: config.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,

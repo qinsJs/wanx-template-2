@@ -1,9 +1,5 @@
 import type { getUserInfo, updateUserInfo } from 'contracts'
-import type { IAppRepositories, ICreateUserData, IUserModel } from '@wanx/domain'
-
-export interface UserModuleFacade {
-  createUser(data: ICreateUserData): Promise<IUserModel>
-}
+import type { IAppRepositories } from '@wanx/domain'
 
 export interface UserUseCases {
   getUserInfo: (userId: string) => ReturnType<getUserInfo>

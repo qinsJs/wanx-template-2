@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import type { ICreateUserData, IUserModel, IUserRepository } from '@wanx/domain'
 import { users } from '../schema/user.js'
-import type { SqliteDatabase } from '../db.js'
+import type { SqliteDbExecutor } from '../db.js'
 
 function nowIso(): string {
   return new Date().toISOString()
@@ -20,7 +20,7 @@ function toUserModel(row: typeof users.$inferSelect): IUserModel {
 }
 
 export class UserRepository implements IUserRepository {
-  constructor(private readonly db: SqliteDatabase) {}
+  constructor(private readonly db: SqliteDbExecutor) {}
 
   async create(data: ICreateUserData): Promise<IUserModel> {
     const timestamp = nowIso()

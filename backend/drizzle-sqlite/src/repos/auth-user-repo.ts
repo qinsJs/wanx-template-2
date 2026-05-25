@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm'
 import { hashPassword, verifyPassword } from '@wanx/node'
 import type { IAuthModel, IAuthUserRepository, ICreateAuthData } from '@wanx/domain'
 import { authAccounts } from '../schema/auth.js'
-import type { SqliteDatabase } from '../db.js'
+import type { SqliteDbExecutor } from '../db.js'
 
 function nowIso(): string {
   return new Date().toISOString()
@@ -20,7 +20,7 @@ function toAuthModel(row: typeof authAccounts.$inferSelect): IAuthModel {
 }
 
 export class AuthUserRepository implements IAuthUserRepository {
-  constructor(private readonly db: SqliteDatabase) {}
+  constructor(private readonly db: SqliteDbExecutor) {}
 
   async create(data: ICreateAuthData): Promise<IAuthModel> {
     const timestamp = nowIso()
