@@ -1,10 +1,10 @@
 import { toUserResult } from 'contracts/app/user'
-import type { GetUserInfoHandler, UserModuleDeps } from '#/modules/user/types.js'
+import type { UserModuleDeps } from '#/modules/user/types.js'
 import { appError } from '#/error/factory.js'
 
-export function createGetUserInfo(deps: UserModuleDeps): GetUserInfoHandler {
-  return (ctx) => async () => {
-    const user = await deps.userRepo.getById(ctx.userId)
+export function createGetUserInfo(deps: UserModuleDeps) {
+  return async (userId: string) => {
+    const user = await deps.userRepo.getById(userId)
     if (!user) {
       throw appError.notFound('用户不存在')
     }

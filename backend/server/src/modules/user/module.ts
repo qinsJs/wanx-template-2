@@ -4,8 +4,7 @@ import type { AuthModule } from '#/modules/auth/module.js'
 import { createRequireAuth } from '#/middleware/require-auth.js'
 import { registerUserRoutes } from '#/modules/user/routes.js'
 import type { UserModuleDeps, UserModuleFacade } from '#/modules/user/types.js'
-import { createGetUserInfo } from '#/modules/user/use-cases/get-user-info.js'
-import { createUpdateUserInfo } from '#/modules/user/use-cases/update-user-info.js'
+import { createUserUseCases } from '#/modules/user/use-cases/create-user-use-cases.js'
 import { createUserFacade } from '#/modules/user/use-cases/facade.js'
 
 export interface UserModuleOptions extends UserModuleDeps {}
@@ -47,8 +46,7 @@ export class UserModule implements ServerModule {
 
     registerUserRoutes(api, {
       requireAuth: createRequireAuth(this.authModule.deps.sessionStore),
-      getUserInfo: createGetUserInfo(this.deps),
-      updateUserInfo: createUpdateUserInfo(this.deps),
+      useCases: createUserUseCases(this.deps),
     })
   }
 }

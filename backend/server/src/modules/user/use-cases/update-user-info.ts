@@ -1,10 +1,11 @@
+import type { IUpdateUserInfoParams } from 'contracts'
 import { toUserResult } from 'contracts/app/user'
-import type { UpdateUserInfoHandler, UserModuleDeps } from '#/modules/user/types.js'
+import type { UserModuleDeps } from '#/modules/user/types.js'
 import { appError } from '#/error/factory.js'
 
-export function createUpdateUserInfo(deps: UserModuleDeps): UpdateUserInfoHandler {
-  return (ctx) => async (params) => {
-    const user = await deps.userRepo.getById(ctx.userId)
+export function createUpdateUserInfo(deps: UserModuleDeps) {
+  return async (userId: string, params: IUpdateUserInfoParams) => {
+    const user = await deps.userRepo.getById(userId)
     if (!user) {
       throw appError.notFound('用户不存在')
     }
