@@ -1,7 +1,8 @@
 import { eq } from 'drizzle-orm'
-import { authAccounts, type SqliteDatabase } from 'drizzle-sqlite'
+import { hashPassword, verifyPassword } from '@wanx/shared'
 import type { IAuthModel, IAuthUserRepository, ICreateAuthData } from '@wanx/domain'
-import { hashPassword, verifyPassword } from '#/infra/crypto/password.js'
+import { authAccounts } from '../schema/auth.js'
+import type { SqliteDatabase } from '../db.js'
 
 function nowIso(): string {
   return new Date().toISOString()

@@ -8,6 +8,15 @@ importers:
 
   .: {}
 
+  backend/crypto:
+    devDependencies:
+      '@types/node':
+        specifier: ^25.9.1
+        version: 25.9.1
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
   backend/domain:
     devDependencies:
       '@types/node':
@@ -22,6 +31,9 @@ importers:
       '@libsql/client':
         specifier: ^0.15.15
         version: 0.15.15
+      '@wanx/crypto':
+        specifier: workspace:*
+        version: link:../crypto
       '@wanx/domain':
         specifier: workspace:*
         version: link:../domain
@@ -59,9 +71,6 @@ importers:
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
-      drizzle-orm:
-        specifier: ^0.44.7
-        version: 0.44.7(@libsql/client@0.15.15)
       drizzle-sqlite:
         specifier: workspace:*
         version: link:../drizzle-sqlite

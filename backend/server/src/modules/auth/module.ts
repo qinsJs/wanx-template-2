@@ -1,6 +1,6 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
-import type { AppRepositories } from '#/infra/repository/types.js'
+import type { IAuthUserRepository } from '@wanx/domain'
 import { connectRedis, type RedisClient } from '#/infra/redis/client.js'
 import { CaptchaService } from '#/modules/auth/infra/captcha-service.js'
 import { authRedisKeys } from '#/modules/auth/infra/keys.js'
@@ -12,7 +12,7 @@ import { createAuthUseCases } from '#/modules/auth/use-cases/create-auth-use-cas
 import type { UserModule } from '#/modules/user/module.js'
 
 export interface AuthModuleOptions {
-  repos: AppRepositories
+  authRepo: IAuthUserRepository
   userModule: UserModule
   redisKeyPrefix: string
   sessionTtlSeconds: number
@@ -51,7 +51,7 @@ export class AuthModule implements ServerModule {
     )
 
     this.moduleDeps = {
-      authRepo: this.options.repos.authUserRepo,
+      authRepo: this.options.authRepo,
       sessionStore: new RedisAuthSessionStore(this.redis, keys),
       captcha: new CaptchaService(captchaStore, {
         size: this.options.captcha.size,

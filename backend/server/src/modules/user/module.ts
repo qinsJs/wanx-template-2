@@ -1,6 +1,5 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
-import type { AppRepositories } from '#/infra/repository/types.js'
 import type { AuthModule } from '#/modules/auth/module.js'
 import { createRequireAuth } from '#/middleware/require-auth.js'
 import { registerUserRoutes } from '#/modules/user/routes.js'
@@ -9,9 +8,7 @@ import { createGetUserInfo } from '#/modules/user/use-cases/get-user-info.js'
 import { createUpdateUserInfo } from '#/modules/user/use-cases/update-user-info.js'
 import { createUserFacade } from '#/modules/user/use-cases/facade.js'
 
-export interface UserModuleOptions {
-  repos: AppRepositories
-}
+export interface UserModuleOptions extends UserModuleDeps {}
 
 export class UserModule implements ServerModule {
   readonly name = 'user'
@@ -37,8 +34,8 @@ export class UserModule implements ServerModule {
 
   async setup(): Promise<void> {
     this.deps = {
-      userRepo: this.options.repos.userRepo,
-      authUserRepo: this.options.repos.authUserRepo,
+      userRepo: this.options.userRepo,
+      authUserRepo: this.options.authUserRepo,
     }
     this.facade = createUserFacade(this.deps)
   }

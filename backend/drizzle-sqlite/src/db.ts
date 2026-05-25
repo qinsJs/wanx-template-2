@@ -1,31 +1,34 @@
-
 import { drizzle } from 'drizzle-orm/libsql'
 import { createClient } from '@libsql/client'
 import * as schema from './schema/index.js'
 
 export type SqliteClient = ReturnType<typeof createClient>
-export type SqliteDatabase = ReturnType<typeof createSqliteDatabase>
 
-
-
-export function createSqliteClient(filename: string): SqliteClient {
-    return createClient({ url: normalizeSqliteUrl(filename) })
+function createDatabase(client: SqliteClient) {
+  return drizzle(client, { schema })
 }
 
-export function createSqliteDatabase(filename: string) {
-    const client = createSqliteClient(filename)
-    return drizzle(client, { schema })
+export type SqliteDatabase = ReturnType<typeof createDatabase>
+
+export interface SqliteDatabaseContext {
+  readonly client: SqliteClient
+  readonly db: SqliteDatabase
+  dispose(): void
 }
 
-export function createSqliteContext(filename: string) {
-    const client = createSqliteClient(filename)
-    const db = drizzle(client, { schema })
-    return { client, db }
+export function createSqliteDatabaseContext(filename: string): SqliteDatabaseContext {
+  const client = createClient({ url: normalizeSqliteUrl(filename) })
+  const db = createDatabase(client)
+
+  return {
+    client,
+    db,
+    dispose() {
+      client.close()
+    },
+  }
 }
-
-
-
 
 function normalizeSqliteUrl(filename: string): string {
-    return filename.startsWith('file:') ? filename : `file:${filename}`
+  return filename.startsWith('file:') ? filename : `file:${filename}`
 }

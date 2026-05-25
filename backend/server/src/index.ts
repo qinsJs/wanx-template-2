@@ -1,19 +1,20 @@
 import { serve } from '@hono/node-server'
+import { createRepositories, createSqliteDatabaseContext } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
 import { createUserModule } from '#/modules/user/index.js'
-import { createRepositoryFactory } from '#/infra/repository/index.js'
 
-const repositoryFactory = createRepositoryFactory({
-  driver: config.database.driver,
-  sqliteFile: config.database.sqlite.file,
-  databaseUrl: config.database.pg.url,
-})
+if (config.database.driver !== 'sqlite') {
+  throw new Error(`Unsupported database driver: ${config.database.driver}`)
+}
 
-const userModule = createUserModule({ repos: repositoryFactory.repos })
+const database = createSqliteDatabaseContext(config.database.sqlite.file)
+const { userRepo, authUserRepo } = createRepositories(database.db)
+
+const userModule = createUserModule({ userRepo, authUserRepo })
 const authModule = createAuthModule({
-  repos: repositoryFactory.repos,
+  authRepo: authUserRepo,
   userModule,
   redisKeyPrefix: config.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,
@@ -36,6 +37,6 @@ serve({
 
 process.on('SIGINT', async () => {
   await app.dispose()
-  await repositoryFactory.dispose()
+  database.dispose()
   process.exit(0)
 })

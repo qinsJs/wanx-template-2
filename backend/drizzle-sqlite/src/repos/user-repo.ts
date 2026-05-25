@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm'
-import { users, type SqliteDatabase } from 'drizzle-sqlite'
 import type { ICreateUserData, IUserModel, IUserRepository } from '@wanx/domain'
+import { users } from '../schema/user.js'
+import type { SqliteDatabase } from '../db.js'
 
 function nowIso(): string {
   return new Date().toISOString()
