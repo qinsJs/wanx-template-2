@@ -12,7 +12,7 @@ export class CaptchaService {
   constructor(
     private readonly store: RedisCaptchaStore,
     private readonly config: CaptchaConfig,
-  ) {}
+  ) { }
 
   async create(): Promise<{ key: string; image: string }> {
     const captcha = svgCaptcha.create({
@@ -26,7 +26,7 @@ export class CaptchaService {
 
     return {
       key,
-      image: captcha.data,
+      image: `data:image/svg+xml;base64,${Buffer.from(captcha.data).toString('base64')}`,
     }
   }
 

@@ -9,6 +9,6 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'sqlite',
   dbCredentials: {
-    url: normalizeSqliteUrl(process.env.SQLITE_FILE ?? '../server/info-radar.sqlite'),
+    url: normalizeSqliteUrl(process.env.SQLITE_FILE ?? '../server/db.sqlite'),
   },
 })

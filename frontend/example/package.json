@@ -16,7 +16,9 @@
   },
   "dependencies": {
     "@wanx/web": "workspace:*",
+    "axios": "^1.13.5",
     "contracts": "workspace:*",
+    "frontend-repo": "workspace:*",
     "pinia": "^3.0.4",
     "vue": "^3.5.32",
     "vue-router": "^5.0.4"

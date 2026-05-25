@@ -1,48 +1,52 @@
-# example
+# Wanx Example
 
-This template should help get you started developing with Vue 3 in Vite.
+用于测试 `@wanx/web` 组件与 `contracts` API 的前端演示项目。
 
-## Recommended IDE Setup
+## Service 模式
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+通过 `.env` 中的 `VITE_SERVICE_MODE` 切换：
 
-## Recommended Browser Setup
+| 模式 | 说明 |
+|------|------|
+| `local` | 使用 `frontend-repo`（IndexedDB）本地 mock |
+| `http` | 请求 backend server API |
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```env
+VITE_SERVICE_MODE=local
+VITE_API_BASE_URL=http://127.0.0.1:52611/api
+```
 
-## Type Support for `.vue` Imports in TS
+修改模式后需重启 dev server。
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 开发
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+# 根目录
 pnpm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# local 模式（默认）
+cd frontend/example
 pnpm dev
+
+# http 模式：复制 .env.example 并改为 VITE_SERVICE_MODE=http，同时启动 backend server
 ```
 
-### Type-Check, Compile and Minify for Production
+## 目录
 
-```sh
-pnpm build
+```
+src/service/
+├── index.ts              # getAppService()，按 env 切换实现
+├── config.ts
+├── types.ts
+├── http/
+│   ├── index.ts
+│   ├── http-service.ts   # HTTP API 实现
+│   └── create-http-client.ts
+├── local/
+│   ├── index.ts
+│   ├── local-service.ts  # IndexedDB mock（frontend-repo）
+│   └── captcha-session-store.ts
+└── legacy/               # 验证码 canvas 等辅助
 ```
 
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+业务页面只依赖 `getAppService()`，不感知底层是 HTTP 还是 local。

@@ -1,30 +1,50 @@
-import type { ICaptchaAction, IUserAction, IAuthAction, IFileResourceAction } from 'contracts'
-import type { ILegacyService } from './legacy/legacy-service'
+import { useAuthStore } from '@/stores'
 import { createActionLogProxy } from './legacy/actions-log-proxy'
+import { createHttpService } from './http'
+import { createLocalService, type LocalService } from './local'
+import { getServiceMode } from './config'
+import type { AppService, TokenGetter } from './types'
 
+export type { AppService, ServiceMode } from './types'
+export { getServiceMode, getApiBaseUrl, getServiceModeLabel } from './config'
 
-export type ServiceMode = 'http' | 'local'
+let instance: AppService | undefined
+let localServiceInstance: LocalService | undefined
 
-export interface IHttpService extends ILegacyService, ICaptchaAction, IUserAction, IAuthAction, IFileResourceAction {
+function createTokenGetter(): TokenGetter {
+  return () => useAuthStore().token || null
 }
 
-let instance: IHttpService | undefined
+function createService(): AppService {
+  const getToken = createTokenGetter()
+  const mode = getServiceMode()
 
-function createService(): IHttpService {
-  switch (import.meta.env.VITE_SERVICE_MODE) {
-    case 'local':
-      return createActionLogProxy(new LocalService())
+  switch (mode) {
+    case 'local': {
+      const localService = createLocalService(getToken)
+      localServiceInstance = localService
+      return createActionLogProxy(localService, { name: 'LocalService' })
+    }
     case 'http':
-      return new HttpService()
+      return createHttpService(getToken)
     default:
-      throw new Error(`无效的 service mode: ${import.meta.env.VITE_SERVICE_MODE}。请先在 .env 文件中配置 VITE_SERVICE_MODE 。`)
+      throw new Error(`无效的 service mode: ${mode satisfies never}`)
   }
 }
 
+export async function resetLocalDemoData(): Promise<void> {
+  if (getServiceMode() !== 'local' || !localServiceInstance) {
+    throw new Error('仅 local 模式可清空本地数据')
+  }
+  await localServiceInstance.resetDemoData()
+}
 
-export function getHttpService(): IHttpService {
+export function getAppService(): AppService {
   if (!instance) {
     instance = createService()
   }
   return instance
 }
+
+/** @deprecated 使用 getAppService */
+export const getHttpService = getAppService

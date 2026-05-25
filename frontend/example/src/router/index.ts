@@ -1,21 +1,22 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { AUTH_PAGE, HOME_PAGE } from './use-navigation'
 import HomeView from '../views/HomeView.vue'
+import LoginView from '../views/LoginView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'home',
+      name: HOME_PAGE,
       component: HomeView,
+      meta: { requiresAuth: true },
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/login',
+      name: AUTH_PAGE,
+      component: LoginView,
+      meta: { guestOnly: true },
     },
   ],
 })

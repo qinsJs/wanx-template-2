@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { useThemePro, type ThemeMode } from "app-base/composables";
+import { useThemePro, type ThemeMode } from "../../composables";
 
 defineOptions({
   name: "SwitchThemeButton",

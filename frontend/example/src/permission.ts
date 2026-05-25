@@ -1,26 +1,19 @@
 import { initAppAuth } from './init'
 import { useAuthStore } from './stores'
 import router from './router'
-import { AUTH_PAGE } from './router/use-navigation.ts'
+import { AUTH_PAGE } from './router/use-navigation'
 
+router.beforeEach(async (to, _from, next) => {
+  await initAppAuth()
 
-const whiteList = [
-    AUTH_PAGE
-]
+  if (to.meta.guestOnly && useAuthStore().isAuthenticated) {
+    return next({ path: '/' })
+  }
 
-router.beforeEach(async (to, from, next) => {
-    await initAppAuth()
+  if (to.meta.requiresAuth && !useAuthStore().isAuthenticated) {
+    const redirect = encodeURIComponent(to.fullPath)
+    return next({ name: AUTH_PAGE, query: { redirect } })
+  }
 
-    if (whiteList.includes(to.name as string)) {
-        return next()
-    }
-
-    const auth = useAuthStore()
-
-    if (auth.isAuthenticated) {
-        next()
-    } else {
-        const redirect = encodeURIComponent(to.fullPath)
-        next({ name: AUTH_PAGE, query: { redirect } })
-    }
+  next()
 })
