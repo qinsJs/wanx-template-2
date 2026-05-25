@@ -1,13 +1,12 @@
 import { z } from 'zod'
+import { CaptchaParamsSchema } from '../captcha/verifyCaptcha.js'
 
 /** 单 token 登录凭证；expiresAt 表示滑动过期后的当前过期时间。 */
 export const AuthSessionResultSchema = z.object({
   token: z.string(),
 })
 
-export const LoginByAccountParamsSchema = z.object({
-  captchaKey: z.string().min(1),
-  captchaCode: z.string().min(1),
+export const LoginByAccountParamsSchema = CaptchaParamsSchema.extend({
   account: z.string().min(1),
   password: z.string().min(1),
 })

@@ -1,4 +1,4 @@
-import type { AuthInfraRedis, AuthRedisKeys } from '#/modules/auth/infra/keys.js'
+import type { CaptchaInfraRedis, CaptchaRedisKeys } from '#/modules/captcha/infra/keys.js'
 
 interface CaptchaRecord {
   code: string
@@ -6,8 +6,8 @@ interface CaptchaRecord {
 
 export class RedisCaptchaStore {
   constructor(
-    private readonly redis: AuthInfraRedis,
-    private readonly keys: AuthRedisKeys,
+    private readonly redis: CaptchaInfraRedis,
+    private readonly keys: CaptchaRedisKeys,
     private readonly ttlSeconds: number,
   ) {}
 

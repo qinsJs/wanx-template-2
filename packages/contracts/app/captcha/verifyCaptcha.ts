@@ -5,12 +5,7 @@ export const CaptchaParamsSchema = z.object({
   captchaCode: z.string().min(1),
 })
 
-export const VerifyCaptchaResultSchema = z.object({
-  valid: z.boolean(),
-})
-
 export type ICaptchaParams = z.infer<typeof CaptchaParamsSchema>
-export type IVerifyCaptchaResult = z.infer<typeof VerifyCaptchaResultSchema>
 
-/** 校验图形验证码。 */
-export type verifyCaptcha = (params: ICaptchaParams) => Promise<IVerifyCaptchaResult>
+/** 校验图形验证码（内部行为，不对外暴露 HTTP）。 */
+export type verifyCaptcha = (params: ICaptchaParams) => Promise<void>

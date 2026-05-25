@@ -4,7 +4,6 @@ import { createRegisterByAccount } from '#/modules/auth/use-cases/register-by-ac
 
 export function createAuthUseCases(deps: AuthModuleDeps): AuthUseCases {
   return {
-    getCaptcha: () => deps.captcha.create(),
     loginByAccount: createLoginByAccount(deps),
     registerByAccount: createRegisterByAccount(deps),
   }

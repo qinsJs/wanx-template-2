@@ -2,11 +2,10 @@ import type {
   IAuthSessionStore,
   IAuthUserRepository,
 } from '@wanx/domain'
-import type { CaptchaService } from '#/modules/auth/infra/captcha-service.js'
+import type { CaptchaVerifier } from '#/modules/captcha/types.js'
 import type { UserModuleFacade } from '#/modules/user/types.js'
 
 export interface AuthUseCases {
-  getCaptcha: () => Promise<import('contracts').ICaptchaResult>
   loginByAccount: import('contracts').loginByAccount
   registerByAccount: import('contracts').registerByAccount
 }
@@ -14,7 +13,7 @@ export interface AuthUseCases {
 export interface AuthModuleDeps {
   authRepo: IAuthUserRepository
   sessionStore: IAuthSessionStore
-  captcha: CaptchaService
+  captchaVerifier: CaptchaVerifier
   userFacade: UserModuleFacade
   sessionTtlSeconds: number
 }

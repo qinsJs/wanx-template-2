@@ -4,6 +4,7 @@ import { createRepositories, createSqliteDatabaseContext } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
+import { createCaptchaModule } from '#/modules/captcha/index.js'
 import { createUserModule } from '#/modules/user/index.js'
 
 if (config.database.driver !== 'sqlite') {
@@ -13,18 +14,22 @@ if (config.database.driver !== 'sqlite') {
 const database = createSqliteDatabaseContext(config.database.sqlite.file)
 const repos: IAppRepositories = createRepositories(database.db)
 
+const captchaModule = createCaptchaModule({
+  redisKeyPrefix: config.name,
+  ...config.captcha,
+})
 const userModule = createUserModule(repos)
 const authModule = createAuthModule({
   authRepo: repos.authUserRepo,
   userModule,
+  captchaModule,
   redisKeyPrefix: config.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,
-  captcha: config.captcha,
 })
 
 userModule.bindAuth(authModule)
 
-const app = await bootstrapApp([userModule, authModule], {
+const app = await bootstrapApp([captchaModule, userModule, authModule], {
   apiPrefix: config.server.apiPrefix,
 })
 

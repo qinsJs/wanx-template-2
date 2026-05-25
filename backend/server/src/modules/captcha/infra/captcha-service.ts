@@ -1,5 +1,6 @@
 import svgCaptcha from 'svg-captcha'
-import type { RedisCaptchaStore } from '#/modules/auth/infra/redis-captcha-store.js'
+import type { ICaptchaParams } from 'contracts'
+import type { RedisCaptchaStore } from '#/modules/captcha/infra/redis-captcha-store.js'
 import { appError } from '#/error/factory.js'
 
 export interface CaptchaConfig {
@@ -29,10 +30,10 @@ export class CaptchaService {
     }
   }
 
-  async verify(key: string, code: string): Promise<void> {
-    const valid = await this.store.verify(key, code)
+  async verify(params: ICaptchaParams): Promise<void> {
+    const valid = await this.store.verify(params.captchaKey, params.captchaCode)
     if (!valid) {
-      throw appError.auth.invalidCaptcha()
+      throw appError.captcha.invalid()
     }
   }
 }

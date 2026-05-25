@@ -5,7 +5,7 @@ import { appError } from '#/error/factory.js'
 
 export function createRegisterByAccount(deps: AuthModuleDeps): registerByAccount {
   return async (params) => {
-    await deps.captcha.verify(params.captchaKey, params.captchaCode)
+    await deps.captchaVerifier(params)
 
     const existing = await deps.authRepo.getByAccount(params.account)
     if (existing) {

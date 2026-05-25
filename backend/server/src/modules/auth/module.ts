@@ -2,10 +2,9 @@ import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
 import type { IAuthUserRepository } from '@wanx/domain'
 import { connectRedis, type RedisClient } from '#/infra/redis/client.js'
-import { CaptchaService } from '#/modules/auth/infra/captcha-service.js'
+import type { CaptchaModule } from '#/modules/captcha/module.js'
 import { authRedisKeys } from '#/modules/auth/infra/keys.js'
 import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
-import { RedisCaptchaStore } from '#/modules/auth/infra/redis-captcha-store.js'
 import { registerAuthRoutes } from '#/modules/auth/routes.js'
 import type { AuthModuleDeps, AuthUseCases } from '#/modules/auth/types.js'
 import { createAuthUseCases } from '#/modules/auth/use-cases/create-auth-use-cases.js'
@@ -14,13 +13,9 @@ import type { UserModule } from '#/modules/user/module.js'
 export interface AuthModuleOptions {
   authRepo: IAuthUserRepository
   userModule: UserModule
+  captchaModule: CaptchaModule
   redisKeyPrefix: string
   sessionTtlSeconds: number
-  captcha: {
-    ttlSeconds: number
-    size: number
-    noise: number
-  }
 }
 
 export class AuthModule implements ServerModule {
@@ -44,19 +39,11 @@ export class AuthModule implements ServerModule {
     this.redis = await connectRedis()
 
     const keys = authRedisKeys(this.options.redisKeyPrefix)
-    const captchaStore = new RedisCaptchaStore(
-      this.redis,
-      keys,
-      this.options.captcha.ttlSeconds,
-    )
 
     this.moduleDeps = {
       authRepo: this.options.authRepo,
       sessionStore: new RedisAuthSessionStore(this.redis, keys),
-      captcha: new CaptchaService(captchaStore, {
-        size: this.options.captcha.size,
-        noise: this.options.captcha.noise,
-      }),
+      captchaVerifier: this.options.captchaModule.verifier,
       userFacade: this.options.userModule.userFacade,
       sessionTtlSeconds: this.options.sessionTtlSeconds,
     }

@@ -5,7 +5,7 @@ import { appError } from '#/error/factory.js'
 
 export function createLoginByAccount(deps: AuthModuleDeps): loginByAccount {
   return async (params) => {
-    await deps.captcha.verify(params.captchaKey, params.captchaCode)
+    await deps.captchaVerifier(params)
 
     const auth = await deps.authRepo.validatePassword(params.account, params.password)
     if (!auth) {

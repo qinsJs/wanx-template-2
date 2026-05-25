@@ -24,4 +24,9 @@ export const appError = {
     accountExists: (message: string = RESP_CODE.AUTH_ACCOUNT_EXISTS.message) =>
       new AppError(RESP_CODE.AUTH_ACCOUNT_EXISTS, message, HTTP_STATUS.CONFLICT),
   },
+
+  captcha: {
+    invalid: (message: string = RESP_CODE.AUTH_INVALID_CAPTCHA.message) =>
+      new AppError(RESP_CODE.AUTH_INVALID_CAPTCHA, message, HTTP_STATUS.BAD_REQUEST),
+  },
 } as const
