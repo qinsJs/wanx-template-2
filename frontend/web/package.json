@@ -9,6 +9,7 @@
     "./components": "./src/components/index.ts",
     "./composables": "./src/composables/index.ts",
     "./http": "./src/http/index.ts",
+    "./http/client": "./src/http/client/index.ts",
     "./error": "./src/error/index.ts"
   },
   "peerDependencies": {
