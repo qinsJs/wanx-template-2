@@ -5,11 +5,9 @@ import type { AuthModule } from '#/modules/auth/module.js'
 import { createRequireAuth } from '#/middleware/require-auth.js'
 import { registerUserRoutes } from '#/modules/user/routes.js'
 import type { UserModuleDeps, UserModuleFacade } from '#/modules/user/types.js'
-import {
-  createGetUserInfo,
-  createUpdateUserInfo,
-  createUserFacade,
-} from '#/modules/user/use-cases/index.js'
+import { createGetUserInfo } from '#/modules/user/use-cases/get-user-info.js'
+import { createUpdateUserInfo } from '#/modules/user/use-cases/update-user-info.js'
+import { createUserFacade } from '#/modules/user/use-cases/facade.js'
 
 export interface UserModuleOptions {
   repos: AppRepositories

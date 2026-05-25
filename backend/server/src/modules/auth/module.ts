@@ -8,7 +8,7 @@ import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-s
 import { RedisCaptchaStore } from '#/modules/auth/infra/redis-captcha-store.js'
 import { registerAuthRoutes } from '#/modules/auth/routes.js'
 import type { AuthModuleDeps, AuthUseCases } from '#/modules/auth/types.js'
-import { createAuthUseCases } from '#/modules/auth/use-cases/index.js'
+import { createAuthUseCases } from '#/modules/auth/use-cases/create-auth-use-cases.js'
 import type { UserModule } from '#/modules/user/module.js'
 
 export interface AuthModuleOptions {
