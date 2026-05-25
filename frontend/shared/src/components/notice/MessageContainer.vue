@@ -12,23 +12,23 @@
 </template>
 
 <script setup lang="ts">
-import Message from './Message.vue'
+import Message from "./Message.vue";
 
 export interface MessageItem {
-  id: number
-  type: 'success' | 'error' | 'info' | 'warning'
-  content: string
-  duration: number
+  id: number;
+  type: "success" | "error" | "info" | "warning";
+  content: string;
+  duration: number;
 }
 
 defineProps<{
-  list: MessageItem[]
-}>()
+  list: MessageItem[];
+}>();
 
-defineEmits<{ (e: 'remove', id: number): void }>()
+defineEmits<{ (e: "remove", id: number): void }>();
 </script>
 
-<style scoped lang="less">
+<style scoped>
 .message-container {
   position: fixed;
   top: 24px;

@@ -17,7 +17,7 @@ defineProps<{
 }>()
 </script>
 
-<style scoped lang="less">
+<style scoped>
 .loading-overlay {
   position: fixed;
   inset: 0;

@@ -106,7 +106,7 @@ onMounted(() => {
 onUnmounted(clearTimer)
 </script>
 
-<style scoped lang="less">
+<style scoped>
 .message {
   display: flex;
   align-items: center;
@@ -121,68 +121,69 @@ onUnmounted(clearTimer)
   backdrop-filter: blur(12px);
   font-size: 14px;
   line-height: 1.4;
+}
 
-  &__icon {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    color: inherit;
+.message__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
 
-    svg {
-      width: 100%;
-      height: 100%;
-    }
-  }
+.message__icon svg {
+  width: 100%;
+  height: 100%;
+}
 
-  &__text {
-    flex: 1;
-    word-break: break-word;
-  }
+.message__text {
+  flex: 1;
+  word-break: break-word;
+}
 
-  &__close {
-    flex-shrink: 0;
-    padding: 4px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: inherit;
-    opacity: 0.6;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.message__close {
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    &:hover {
-      opacity: 1;
-    }
+.message__close:hover {
+  opacity: 1;
+}
 
-    svg {
-      width: 16px;
-      height: 16px;
-    }
-  }
+.message__close svg {
+  width: 16px;
+  height: 16px;
+}
 
-  &--success {
-    color: #0d7377;
-  }
+.message--success {
+  color: #0d7377;
+}
 
-  &--error {
-    color: #c62828;
-  }
+.message--error {
+  color: #c62828;
+}
 
-  &--info {
-    color: #1e40af;
-  }
+.message--info {
+  color: #1e40af;
+}
 
-  &--warning {
-    color: #b8860b;
-  }
+.message--warning {
+  color: #b8860b;
 }
 
 .message-fade-slide-enter-active,
 .message-fade-slide-leave-active {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
 .message-fade-slide-enter-from,
 .message-fade-slide-leave-to {
   opacity: 0;
