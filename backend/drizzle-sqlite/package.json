@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.15.15",
-    "@wanx/shared": "workspace:*",
+    "@wanx/node": "workspace:*",
     "@wanx/domain": "workspace:*",
     "drizzle-orm": "^0.44.7"
   },

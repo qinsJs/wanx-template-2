@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm'
-import { hashPassword, verifyPassword } from '@wanx/shared'
+import { hashPassword, verifyPassword } from '@wanx/node'
 import type { IAuthModel, IAuthUserRepository, ICreateAuthData } from '@wanx/domain'
 import { authAccounts } from '../schema/auth.js'
 import type { SqliteDatabase } from '../db.js'

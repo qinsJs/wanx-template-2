@@ -1,6 +1,6 @@
-# base
+# @wanx/web
 
-基础封装的尝试
+前端共享模块：组件、工具、HTTP、composables 等。
 
 ## 使用
 
@@ -9,7 +9,7 @@
 ```json
 {
   "dependencies": {
-    "@wanx/shared": "workspace:*"
+    "@wanx/web": "workspace:*"
   }
 }
 ```
@@ -18,13 +18,13 @@
 
 ```ts
 // 工具
-import { isEmail } from "@wanx/shared/util";
+import { isEmail } from '@wanx/web/util'
 
 // 组件
-import { TextButton } from "@wanx/shared/components";
+import { TextButton } from '@wanx/web/components'
 
 // 或全部
-import { isEmail, TextButton } from "@wanx/shared";
+import { isEmail, TextButton } from '@wanx/web'
 ```
 
 ## 说明
