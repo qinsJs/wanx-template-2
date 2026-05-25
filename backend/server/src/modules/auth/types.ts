@@ -2,7 +2,7 @@ import type {
   IAuthSessionStore,
   IAuthUserRepository,
 } from '@wanx/domain'
-import type { CaptchaVerifier } from '#/modules/captcha/types.js'
+import type { CaptchaModuleFacade } from '#/modules/captcha/types.js'
 import type { UserModuleFacade } from '#/modules/user/types.js'
 
 export interface AuthUseCases {
@@ -13,7 +13,7 @@ export interface AuthUseCases {
 export interface AuthModuleDeps {
   authRepo: IAuthUserRepository
   sessionStore: IAuthSessionStore
-  captchaVerifier: CaptchaVerifier
+  captchaFacade: CaptchaModuleFacade
   userFacade: UserModuleFacade
   sessionTtlSeconds: number
 }

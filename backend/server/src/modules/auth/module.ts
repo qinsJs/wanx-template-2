@@ -43,7 +43,7 @@ export class AuthModule implements ServerModule {
     this.moduleDeps = {
       authRepo: this.options.authRepo,
       sessionStore: new RedisAuthSessionStore(this.redis, keys),
-      captchaVerifier: this.options.captchaModule.verifier,
+      captchaFacade: this.options.captchaModule.captchaFacade,
       userFacade: this.options.userModule.userFacade,
       sessionTtlSeconds: this.options.sessionTtlSeconds,
     }

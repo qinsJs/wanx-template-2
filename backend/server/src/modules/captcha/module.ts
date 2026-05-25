@@ -5,7 +5,8 @@ import { CaptchaService } from '#/modules/captcha/infra/captcha-service.js'
 import { captchaRedisKeys } from '#/modules/captcha/infra/keys.js'
 import { RedisCaptchaStore } from '#/modules/captcha/infra/redis-captcha-store.js'
 import { registerCaptchaRoutes } from '#/modules/captcha/routes.js'
-import type { CaptchaModuleDeps, CaptchaUseCases, CaptchaVerifier } from '#/modules/captcha/types.js'
+import type { CaptchaModuleDeps, CaptchaModuleFacade, CaptchaUseCases } from '#/modules/captcha/types.js'
+import { createCaptchaFacade } from '#/modules/captcha/use-cases/facade.js'
 import { createGetCaptcha } from '#/modules/captcha/use-cases/get-captcha.js'
 
 export interface CaptchaModuleOptions {
@@ -20,16 +21,17 @@ export class CaptchaModule implements ServerModule {
 
   private redis: RedisClient | null = null
   private deps: CaptchaModuleDeps | null = null
+  private facade: CaptchaModuleFacade | null = null
   private useCases: CaptchaUseCases | null = null
 
   constructor(private readonly options: CaptchaModuleOptions) { }
 
   /** 供 auth 等模块校验验证码。 */
-  get verifier(): CaptchaVerifier {
-    if (!this.deps) {
-      throw new Error('CaptchaModule verifier unavailable before setup()')
+  get captchaFacade(): CaptchaModuleFacade {
+    if (!this.facade) {
+      throw new Error('CaptchaModule facade unavailable before setup()')
     }
-    return (params) => this.deps!.captcha.verify(params)
+    return this.facade
   }
 
   async setup(): Promise<void> {
@@ -45,6 +47,7 @@ export class CaptchaModule implements ServerModule {
       }),
     }
 
+    this.facade = createCaptchaFacade(this.deps)
     this.useCases = {
       getCaptcha: createGetCaptcha(this.deps),
     }
@@ -64,6 +67,7 @@ export class CaptchaModule implements ServerModule {
     }
     this.redis = null
     this.deps = null
+    this.facade = null
     this.useCases = null
   }
 }
