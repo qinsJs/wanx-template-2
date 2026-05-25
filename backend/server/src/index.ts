@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server'
+import type { IAppRepositories } from '@wanx/domain'
 import { createRepositories, createSqliteDatabaseContext } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
@@ -10,11 +11,11 @@ if (config.database.driver !== 'sqlite') {
 }
 
 const database = createSqliteDatabaseContext(config.database.sqlite.file)
-const { userRepo, authUserRepo } = createRepositories(database.db)
+const repos: IAppRepositories = createRepositories(database.db)
 
-const userModule = createUserModule({ userRepo, authUserRepo })
+const userModule = createUserModule(repos)
 const authModule = createAuthModule({
-  authRepo: authUserRepo,
+  authRepo: repos.authUserRepo,
   userModule,
   redisKeyPrefix: config.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,

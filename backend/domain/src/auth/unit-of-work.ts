@@ -1,10 +1,6 @@
-import type { IUserRepository } from '../user/repository.js'
-import type { IAuthUserRepository } from './repository.js'
+import type { IAppRepositories } from '../persistence/repositories.js'
 
-export interface IAuthUserUnitOfWorkRepositories {
-  users: IUserRepository
-  authUsers: IAuthUserRepository
-}
+export type IAuthUserUnitOfWorkRepositories = Pick<IAppRepositories, 'userRepo' | 'authUserRepo'>
 
 /**
  * 账号注册这类跨 user/auth 仓储的用例事务。
