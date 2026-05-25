@@ -4,7 +4,7 @@ import type { AuthModule } from '#/modules/auth/module.js'
 import { createRequireAuth } from '#/middleware/require-auth.js'
 import { registerUserRoutes } from '#/modules/user/routes.js'
 import type { UserModuleDeps, UserModuleFacade } from '#/modules/user/types.js'
-import { createUserUseCases } from '#/modules/user/use-cases/create-user-use-cases.js'
+import { createUserUseCases } from '#/modules/user/use-cases/create-use-cases.js'
 import { createUserFacade } from '#/modules/user/use-cases/facade.js'
 
 export interface UserModuleOptions extends UserModuleDeps {}
