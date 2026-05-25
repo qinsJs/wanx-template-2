@@ -3,6 +3,7 @@ import type { IAppRepositories } from '@wanx/domain'
 import { createRepositories, createSqliteDatabaseContext } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
+import { connectRedis, disconnectRedis } from '#/infra/redis/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
 import { createCaptchaModule } from '#/modules/captcha/index.js'
 import { createUserModule } from '#/modules/user/index.js'
@@ -13,13 +14,16 @@ if (config.database.driver !== 'sqlite') {
 
 const database = createSqliteDatabaseContext(config.database.sqlite.file)
 const repos: IAppRepositories = createRepositories(database.db)
+const redis = await connectRedis()
 
 const captchaModule = createCaptchaModule({
+  redis,
   redisKeyPrefix: config.name,
   ...config.captcha,
 })
 const userModule = createUserModule(repos)
 const authModule = createAuthModule({
+  redis,
   authRepo: repos.authUserRepo,
   userModule,
   captchaModule,
@@ -44,5 +48,6 @@ serve({
 process.on('SIGINT', async () => {
   await app.dispose()
   database.dispose()
+  await disconnectRedis()
   process.exit(0)
 })

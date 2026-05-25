@@ -1,8 +1,7 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
-import { connectRedis, type RedisClient } from '#/infra/redis/client.js'
+import type { RedisClient } from '#/infra/redis/client.js'
 import { CaptchaService } from '#/modules/captcha/infra/captcha-service.js'
-import { captchaRedisKeys } from '#/modules/captcha/infra/keys.js'
 import { RedisCaptchaStore } from '#/modules/captcha/infra/redis-captcha-store.js'
 import { registerCaptchaRoutes } from '#/modules/captcha/routes.js'
 import type { CaptchaModuleDeps, CaptchaModuleFacade, CaptchaUseCases } from '#/modules/captcha/types.js'
@@ -10,6 +9,7 @@ import { createCaptchaFacade } from '#/modules/captcha/use-cases/facade.js'
 import { createGetCaptcha } from '#/modules/captcha/use-cases/get-captcha.js'
 
 export interface CaptchaModuleOptions {
+  redis: RedisClient
   redisKeyPrefix: string
   ttlSeconds: number
   size: number
@@ -19,7 +19,6 @@ export interface CaptchaModuleOptions {
 export class CaptchaModule implements ServerModule {
   readonly name = 'captcha'
 
-  private redis: RedisClient | null = null
   private deps: CaptchaModuleDeps | null = null
   private facade: CaptchaModuleFacade | null = null
   private useCases: CaptchaUseCases | null = null
@@ -35,10 +34,11 @@ export class CaptchaModule implements ServerModule {
   }
 
   async setup(): Promise<void> {
-    this.redis = await connectRedis()
-
-    const keys = captchaRedisKeys(this.options.redisKeyPrefix)
-    const store = new RedisCaptchaStore(this.redis, keys, this.options.ttlSeconds)
+    const store = new RedisCaptchaStore(
+      this.options.redis,
+      this.options.redisKeyPrefix,
+      this.options.ttlSeconds,
+    )
 
     this.deps = {
       captcha: new CaptchaService(store, {
@@ -62,10 +62,6 @@ export class CaptchaModule implements ServerModule {
   }
 
   async dispose(): Promise<void> {
-    if (this.redis?.isOpen) {
-      await this.redis.quit()
-    }
-    this.redis = null
     this.deps = null
     this.facade = null
     this.useCases = null

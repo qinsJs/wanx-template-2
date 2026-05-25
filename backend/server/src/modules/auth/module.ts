@@ -1,9 +1,8 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
 import type { IAuthUserRepository } from '@wanx/domain'
-import { connectRedis, type RedisClient } from '#/infra/redis/client.js'
+import type { RedisClient } from '#/infra/redis/client.js'
 import type { CaptchaModule } from '#/modules/captcha/module.js'
-import { authRedisKeys } from '#/modules/auth/infra/keys.js'
 import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
 import { registerAuthRoutes } from '#/modules/auth/routes.js'
 import type { AuthModuleDeps, AuthUseCases } from '#/modules/auth/types.js'
@@ -11,6 +10,7 @@ import { createAuthUseCases } from '#/modules/auth/use-cases/create-use-cases.js
 import type { UserModule } from '#/modules/user/module.js'
 
 export interface AuthModuleOptions {
+  redis: RedisClient
   authRepo: IAuthUserRepository
   userModule: UserModule
   captchaModule: CaptchaModule
@@ -21,7 +21,6 @@ export interface AuthModuleOptions {
 export class AuthModule implements ServerModule {
   readonly name = 'auth'
 
-  private redis: RedisClient | null = null
   private moduleDeps: AuthModuleDeps | null = null
   private useCases: AuthUseCases | null = null
 
@@ -36,13 +35,9 @@ export class AuthModule implements ServerModule {
   }
 
   async setup(): Promise<void> {
-    this.redis = await connectRedis()
-
-    const keys = authRedisKeys(this.options.redisKeyPrefix)
-
     this.moduleDeps = {
       authRepo: this.options.authRepo,
-      sessionStore: new RedisAuthSessionStore(this.redis, keys),
+      sessionStore: new RedisAuthSessionStore(this.options.redis, this.options.redisKeyPrefix),
       captchaFacade: this.options.captchaModule.captchaFacade,
       userFacade: this.options.userModule.userFacade,
       sessionTtlSeconds: this.options.sessionTtlSeconds,
@@ -60,10 +55,6 @@ export class AuthModule implements ServerModule {
   }
 
   async dispose(): Promise<void> {
-    if (this.redis?.isOpen) {
-      await this.redis.quit()
-    }
-    this.redis = null
     this.moduleDeps = null
     this.useCases = null
   }

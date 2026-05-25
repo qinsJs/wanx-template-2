@@ -31,3 +31,10 @@ export async function connectRedis(): Promise<RedisClient> {
   }
   return redis
 }
+
+export async function disconnectRedis(): Promise<void> {
+  if (client?.isOpen) {
+    await client.quit()
+  }
+  client = null
+}
