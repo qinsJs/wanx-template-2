@@ -1,12 +1,14 @@
 import { useAuthStore, useUserStore } from './stores'
 import { getAppService } from './service'
 
-void getAppService().init()
-
 let authBootstrapPromise: Promise<void> | null = null
 
 export function resetAuthBootstrap() {
   authBootstrapPromise = null
+}
+
+export function initAppService() {
+  void getAppService().init()
 }
 
 export function initAppAuth() {
