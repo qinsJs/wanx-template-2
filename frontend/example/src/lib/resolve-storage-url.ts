@@ -37,7 +37,7 @@ import { getApiBaseUrl } from '@/service/config'
  * ## 使用场景
  *
  * - `upload-avatar.ts`：HTTP 模式上传前转换 `session.uploadUrl`
- * - `HomeView.vue`：展示头像前转换 `resource.url`
+ * - `HomePage.vue`：展示头像前转换 `resource.url`
  *
  * local 模式不受影响：uploadUrl 为空，资源 URL 为 `blob:`，会在前置条件直接返回。
  */

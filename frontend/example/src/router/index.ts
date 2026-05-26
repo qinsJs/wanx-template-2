@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { AUTH_PAGE, HOME_PAGE } from './use-navigation'
-import HomeView from '../views/HomeView.vue'
-import LoginView from '../views/LoginView.vue'
+import HomePage from '../pages/home/HomePage.vue'
+import AuthPage from '../pages/auth/AuthPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,13 +9,13 @@ const router = createRouter({
     {
       path: '/',
       name: HOME_PAGE,
-      component: HomeView,
+      component: HomePage,
       meta: { requiresAuth: true },
     },
     {
       path: '/login',
       name: AUTH_PAGE,
-      component: LoginView,
+      component: AuthPage,
       meta: { guestOnly: true },
     },
   ],
