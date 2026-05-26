@@ -12,7 +12,16 @@ function readNumber(key: string): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined
 }
 
+function readBoolean(key: string, defaultValue: boolean): boolean {
+  const value = readString(key)
+  if (value === undefined) return defaultValue
+  if (value === 'true' || value === '1') return true
+  if (value === 'false' || value === '0') return false
+  return defaultValue
+}
+
 export const env = {
+  isProd: readBoolean('IS_PROD', true),
   dbDriver: readString('DB_DRIVER'),
   databaseUrl: readString('DATABASE_URL'),
   sqliteFile: readString('SQLITE_FILE'),
@@ -36,4 +45,6 @@ export const env = {
   aliossPrivateEndpoint: readString('ALIOSS_PRIVATE_ENDPOINT'),
   aliossPrivateCdnDomain: readString('ALIOSS_PRIVATE_CDN_DOMAIN'),
   aliossPrivateCdnAuthKey: readString('ALIOSS_PRIVATE_CDN_AUTH_KEY'),
+  aliossUploadPrefix: readString('ALIOSS_UPLOAD_PREFIX'),
+  corsOrigins: readString('CORS_ORIGINS'),
 } as const

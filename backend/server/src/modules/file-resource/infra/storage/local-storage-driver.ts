@@ -2,15 +2,14 @@ import { createReadStream } from 'node:fs'
 import { mkdir, stat, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { Readable } from 'node:stream'
-import type {
-  CreateUploadTokenParams,
-  HeadObjectResult,
-  IStorageDriver,
-  PutObjectParams,
-  UploadTokenResult,
+import {
+  LOCAL_STORAGE_OBJECT_PATH,
+  type CreateUploadTokenParams,
+  type HeadObjectResult,
+  type IStorageDriver,
+  type PutObjectParams,
+  type UploadTokenResult,
 } from '@wanx/domain'
-
-export const LOCAL_STORAGE_OBJECT_PATH = '/storage/objects'
 
 export interface LocalStorageDriverOptions {
   basePath: string

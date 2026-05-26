@@ -42,6 +42,10 @@ userModule.bindAuth(authModule)
 
 const app = await bootstrapApp([captchaModule, userModule, fileResourceModule, authModule], {
   apiPrefix: config.server.apiPrefix,
+  isProd: config.isProd,
+  cors: config.server.corsExtraOrigins.length
+    ? { extraOrigins: config.server.corsExtraOrigins }
+    : undefined,
 })
 
 serve({
@@ -51,6 +55,7 @@ serve({
   console.log(`Server is running on http://127.0.0.1:${info.port}`)
   console.log(`API prefix: ${config.server.apiPrefix}`)
   console.log(`Database driver: ${config.database.driver}`)
+  console.log(`Environment: ${config.isProd ? 'production' : 'development'}`)
 })
 
 process.on('SIGINT', async () => {

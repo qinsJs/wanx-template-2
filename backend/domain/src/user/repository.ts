@@ -12,6 +12,7 @@ export interface ICreateUserData {
     nickname: string
     email?: string
     phone?: string
+    avatarResourceId?: string | null
 }
 
 export interface IUserRepository {

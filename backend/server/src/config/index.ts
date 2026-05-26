@@ -15,12 +15,28 @@ function readFileResourceDriver(value: string | undefined): FileResourceDriver {
 
 const name = 'wanx-template-2'
 
+function normalizeStoragePrefix(prefix: string): string {
+    return prefix.replace(/^\/+|\/+$/g, '')
+}
+
+const aliossUploadPrefix = normalizeStoragePrefix(env.aliossUploadPrefix ?? name)
+
+function readExtraCorsOrigins(value: string | undefined): string[] {
+    if (!value || value === 'false' || value === '0') {
+        return []
+    }
+
+    return value.split(',').map((item) => item.trim()).filter(Boolean)
+}
+
 export const config = {
     /** 代号会影响 redis key 前缀 */
     name,
+    isProd: env.isProd,
     server: {
         port: 52611,
         apiPrefix: '/api',
+        corsExtraOrigins: readExtraCorsOrigins(env.corsOrigins),
     },
     redis: {
         url: env.redisUrl,
@@ -48,15 +64,14 @@ export const config = {
         alioss: {
             accessKeyId: env.aliossAccessKeyId,
             accessKeySecret: env.aliossAccessKeySecret,
-
             public: {
-                uploadDir: name + '/open',
+                uploadDir: `${aliossUploadPrefix}/open`,
                 bucket: env.aliossPublicBucket,
                 endpoint: env.aliossPublicEndpoint,
                 cdnDomain: env.aliossPublicCdnDomain,
             },
             private: {
-                uploadDir: name + '/protect',
+                uploadDir: `${aliossUploadPrefix}/protect`,
                 bucket: env.aliossPrivateBucket,
                 endpoint: env.aliossPrivateEndpoint,
                 cdnDomain: env.aliossPrivateCdnDomain,

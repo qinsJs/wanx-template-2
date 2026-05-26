@@ -1,6 +1,7 @@
 import type { Hono } from 'hono'
 import { Readable } from 'node:stream'
 import {
+  LOCAL_STORAGE_OBJECT_PATH,
   UPLOAD_SESSION_ID_HEADER,
   type IAuthSessionStore,
   type IFileResourceRepository,
@@ -9,10 +10,7 @@ import {
 } from '@wanx/domain'
 import { appError } from '#/error/factory.js'
 import { resolveRequestAuth } from '#/middleware/require-auth.js'
-import {
-  LOCAL_STORAGE_OBJECT_PATH,
-  readLocalObject,
-} from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import { readLocalObject } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
 
 export interface MountLocalStorageHttpOptions {
   api: Hono

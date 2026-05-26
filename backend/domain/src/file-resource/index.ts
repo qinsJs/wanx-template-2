@@ -1,6 +1,7 @@
 export * from './port/repository.js'
 export * from './port/session.js'
 export * from './port/storage-driver.js'
+export * from './storage.js'
 export * from './vocabulary.js'
 export * from './rules.js'
 export * from './entity.js'

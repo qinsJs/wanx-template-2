@@ -6,6 +6,7 @@ import { createStorageRuntime } from '#/modules/file-resource/infra/storage/crea
 import { RedisUploadSessionStore } from '#/modules/file-resource/infra/redis-upload-session-store.js'
 import { registerFileResourceRoutes } from '#/modules/file-resource/routes.js'
 import type { FileResourceModuleDeps } from '#/modules/file-resource/types.js'
+import type { AliOssStorageConfig } from '#/modules/file-resource/infra/storage/alioss-storage-driver.js'
 import { createFileResourceUseCases } from '#/modules/file-resource/use-cases/create-use-cases.js'
 
 export interface FileResourceModuleOptions {
@@ -21,6 +22,7 @@ export interface FileResourceModuleOptions {
       basePath: string
       localFileStorageBaseUrl: string
     }
+    alioss: AliOssStorageConfig
   }
 }
 
@@ -42,6 +44,7 @@ export class FileResourceModule implements ServerModule {
       driver: this.options.fileResource.driver,
       uploadTtlSeconds: this.options.fileResource.uploadSessionTtlSeconds,
       local: this.options.fileResource.local,
+      alioss: this.options.fileResource.alioss,
       uploadSessionStore,
       authSessionStore: this.options.authSessionStore,
       fileResourceRepo: this.options.repos.fileResourceRepo,

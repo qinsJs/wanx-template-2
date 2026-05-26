@@ -26,7 +26,7 @@ export class UserRepository implements IUserRepository {
     const timestamp = nowIso()
     const row = {
       id: crypto.randomUUID(),
-      avatarResourceId: null,
+      avatarResourceId: data.avatarResourceId ?? null,
       nickname: data.nickname,
       email: data.email ?? null,
       phone: data.phone ?? null,

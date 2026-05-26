@@ -13,7 +13,10 @@ export function createRegisterByAccount(deps: AuthModuleDeps): registerByAccount
         throw appError.auth.accountExists()
       }
 
-      const createdUser = await userRepo.create({ nickname: params.nickname })
+      const createdUser = await userRepo.create({
+        nickname: params.nickname,
+        avatarResourceId: params.avatarResourceId ?? null,
+      })
       await authUserRepo.create({
         userId: createdUser.id,
         account: params.account,

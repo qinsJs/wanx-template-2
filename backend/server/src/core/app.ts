@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { createAppCorsMiddleware } from '#/core/cors.js'
 import { handleAppError } from '#/error/handler.js'
 import type { CreateAppOptions, ServerModule } from '#/core/types.js'
 
@@ -12,6 +13,15 @@ export function createApp(modules: ServerModule[], options: CreateAppOptions = {
   const apiPrefix = options.apiPrefix ?? '/api'
   const hono = new Hono()
   const api = new Hono()
+
+  const corsMiddleware = createAppCorsMiddleware({
+    isProd: options.isProd ?? true,
+    extraOrigins: options.cors?.extraOrigins,
+  })
+
+  if (corsMiddleware) {
+    hono.use('*', corsMiddleware)
+  }
 
   api.onError((error, c) => handleAppError(error, c))
 

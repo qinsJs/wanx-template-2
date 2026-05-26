@@ -31,6 +31,3 @@ export type UploadSessionStatus = (typeof UPLOAD_SESSION_STATUSES)[number]
 
 export const UPLOAD_METHODS = ['PUT', 'POST'] as const
 export type UploadMethod = (typeof UPLOAD_METHODS)[number]
-
-/** 本地存储 PUT 上传时携带的上传会话 ID 请求头，值对应 createUploadToken 返回的 uploadId。 */
-export const UPLOAD_SESSION_ID_HEADER = 'X-Upload-Session-Id'

@@ -10,4 +10,10 @@ export interface ServerModule {
 
 export interface CreateAppOptions {
   apiPrefix?: string
+  /** 默认 true（生产）；开发请设 IS_PROD=false */
+  isProd?: boolean
+  cors?: {
+    /** 生产环境额外允许的 origin 白名单 */
+    extraOrigins?: string[]
+  }
 }
