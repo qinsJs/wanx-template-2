@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { TextButton } from '@wanx/web/components'
+import { useRedirect } from '@wanx/web/composables'
 import { assertAvatarFile } from '@/lib/upload-avatar'
+import { HOME_PAGE } from '@/router/use-navigation'
 import { useAuthStore, useUserStore } from '@/stores'
 import AuthAvatarField from '../components/AuthAvatarField.vue'
 import AuthCaptchaField from '../components/AuthCaptchaField.vue'
 import { useAuthPageState } from '../state'
 import { refreshAuthCaptcha, setAuthAvatarFile, submitAuthFormWithRecovery } from '../use-cases'
 
-const route = useRoute()
 const router = useRouter()
+const { getRedirectTarget } = useRedirect({ fallback: { name: HOME_PAGE } })
 const auth = useAuthStore()
 const user = useUserStore()
 const state = useAuthPageState()
@@ -37,8 +39,8 @@ async function handleSubmit() {
     state,
     auth,
     user,
-    route,
     router,
+    getRedirectTarget,
   })
 }
 </script>

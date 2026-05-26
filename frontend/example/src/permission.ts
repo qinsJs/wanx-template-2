@@ -11,8 +11,7 @@ router.beforeEach(async (to, _from, next) => {
   }
 
   if (to.meta.requiresAuth && !useAuthStore().isAuthenticated) {
-    const redirect = encodeURIComponent(to.fullPath)
-    return next({ name: AUTH_PAGE, query: { redirect } })
+    return next({ name: AUTH_PAGE, query: { redirect: to.fullPath } })
   }
 
   next()

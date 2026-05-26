@@ -1,9 +1,8 @@
-import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
+import type { RouteLocationRaw, Router } from 'vue-router'
 import { handleMyError, ToastError } from '@wanx/web/error'
 import { showSuccess } from '@wanx/web/util'
 import { assertAvatarFile, uploadAvatarFile } from '@/lib/upload-avatar'
 import { resetAuthBootstrap } from '@/init'
-import { HOME_PAGE } from '@/router/use-navigation'
 import { getAppService } from '@/service'
 import type { AuthStore } from '@/stores/stable/auth'
 import { useUserStore } from '@/stores/stable/user'
@@ -16,12 +15,12 @@ interface SubmitAuthFormDeps {
   state: AuthPageState
   auth: AuthStore
   user: UserStore
-  route: RouteLocationNormalizedLoaded
   router: Router
+  getRedirectTarget: () => RouteLocationRaw
 }
 
 export async function submitAuthForm(deps: SubmitAuthFormDeps): Promise<void> {
-  const { state, auth, user, route, router } = deps
+  const { state, auth, user, router, getRedirectTarget } = deps
   const service = getAppService()
 
   if (!state.form.captchaKey || !state.form.captchaCode) {
@@ -67,8 +66,7 @@ export async function submitAuthForm(deps: SubmitAuthFormDeps): Promise<void> {
     resetAuthBootstrap()
     showSuccess(state.tab.value === 'login' ? '登录成功' : '注册成功')
 
-    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
-    await router.replace(redirect || { name: HOME_PAGE })
+    await router.replace(getRedirectTarget())
   } finally {
     state.loading.value = false
   }
