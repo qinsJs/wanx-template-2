@@ -24,6 +24,13 @@ flowchart TD
     DeleteSession --> Done[返回 FileResource]
 ```
 
+业务 API 仅三条：`createUploadToken`、`completeUpload`、`getFileResource`。
+
+- `createUploadToken` 返回的 `uploadUrl` 由 `StorageDriver.createUploadToken` 完整生成，前端直传存储层，不经过 FileResourceAction。
+- 上传会话 ID（`uploadId`）由 use-case 写入响应 `headers`（`UPLOAD_SESSION_ID_HEADER`），本地 storage HTTP 据此校验 PUT，不属于 driver params。
+- 上传/会话过期时间由应用配置（如 `uploadSessionTtlSeconds`）统一管理，不由 `CreateUploadTokenParams` 传入。
+- `getFileResource` 返回的 `url` 由 `StorageDriver.getObjectUrl` 生成；访问该 URL 属于存储层（OSS/CDN/本地 storage HTTP），不是额外的 FileResourceAction。
+
 ```mermaid
 sequenceDiagram
     participant FE as Frontend

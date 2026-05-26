@@ -2,6 +2,7 @@ import { DomainError } from '../error.js'
 import type {
   FileResourceScene,
   FileResourceType,
+  FileResourceVisibility,
 } from './vocabulary.js'
 
 /** 校验场景与文件类型是否兼容。 */
@@ -25,4 +26,16 @@ export function resolveFileResourceType(mimeType: string): FileResourceType {
   if (mimeType.includes('sheet') || mimeType.includes('excel')) return 'xls'
 
   throw new DomainError('UNSUPPORTED_MIME_TYPE', `不支持的文件类型: ${mimeType}`)
+}
+
+/** 根据场景推断默认访问策略。 */
+export function resolveVisibilityForScene(scene: FileResourceScene): FileResourceVisibility {
+  return scene === 'attachment' ? 'private' : 'public'
+}
+
+/** 生成存储 objectKey（不含 bucket / 根目录前缀）。 */
+export function buildObjectKey(scene: FileResourceScene, filename: string): string {
+  const ext = filename.includes('.') ? filename.slice(filename.lastIndexOf('.')) : ''
+  const date = new Date().toISOString().slice(0, 10)
+  return `${scene}/${date}/${crypto.randomUUID()}${ext}`
 }
