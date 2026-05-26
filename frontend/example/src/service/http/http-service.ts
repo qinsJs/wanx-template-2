@@ -1,29 +1,31 @@
-import {
-  AUTH_HTTP,
-  CAPTCHA_HTTP,
-  FILE_RESOURCE_HTTP,
-  USER_HTTP,
-  type IAuthSessionResult,
-  type ICompleteUploadParams,
-  type ICreateUploadSessionParams,
-  type ICreateUploadSessionResult,
-  type IFileResourceResult,
-  type IGetFileResourceParams,
-  type ILoginByAccountParams,
-  type ILogoutParams,
-  type IRegisterByAccountParams,
-  type IUpdateUserInfoParams,
-  type IUserResult,
+import type {
+  IAuthSessionResult,
+  ICompleteUploadParams,
+  ICreateUploadSessionParams,
+  ICreateUploadSessionResult,
+  IFileResourceResult,
+  IGetFileResourceParams,
+  ILoginByAccountParams,
+  ILogoutParams,
+  IRegisterByAccountParams,
+  IUpdateUserInfoParams,
+  IUserResult,
 } from 'contracts'
 import type { IServiceConfig } from '../legacy/legacy-service'
-import { createAppHttpClient } from './create-http-client'
 import type { AppService, TokenGetter } from '../types'
+import { createAppHttpClient } from './create-http-client'
+import * as authModule from './modules/auth'
+import * as captchaModule from './modules/captcha'
+import * as fileResourceModule from './modules/file-resource'
+import type { AppHttpClient } from './modules/client'
+import * as uploadModule from './modules/upload'
+import * as userModule from './modules/user'
 
 export class HttpService implements AppService {
-  private readonly client
+  private readonly client: AppHttpClient
 
-  constructor(private readonly getToken: TokenGetter) {
-    this.client = createAppHttpClient(this.getToken)
+  constructor(getToken: TokenGetter) {
+    this.client = createAppHttpClient(getToken)
   }
 
   async init(): Promise<void> {}
@@ -33,72 +35,39 @@ export class HttpService implements AppService {
   }
 
   getCaptcha() {
-    return this.client.request<Awaited<ReturnType<AppService['getCaptcha']>>>({
-      url: CAPTCHA_HTTP.getCaptcha.path,
-      method: CAPTCHA_HTTP.getCaptcha.method,
-    })
+    return captchaModule.getCaptcha(this.client)
   }
 
-  loginByAccount(params: ILoginByAccountParams) {
-    return this.client.request<IAuthSessionResult>({
-      url: AUTH_HTTP.loginByAccount.path,
-      method: AUTH_HTTP.loginByAccount.method,
-      data: params,
-    })
+  loginByAccount(params: ILoginByAccountParams): Promise<IAuthSessionResult> {
+    return authModule.loginByAccount(this.client, params)
   }
 
-  registerByAccount(params: IRegisterByAccountParams) {
-    return this.client.request<IAuthSessionResult>({
-      url: AUTH_HTTP.registerByAccount.path,
-      method: AUTH_HTTP.registerByAccount.method,
-      data: params,
-    })
+  registerByAccount(params: IRegisterByAccountParams): Promise<IAuthSessionResult> {
+    return authModule.registerByAccount(this.client, params)
   }
 
-  logout(params: ILogoutParams) {
-    return this.client.request<null>({
-      url: AUTH_HTTP.logout.path,
-      method: AUTH_HTTP.logout.method,
-      data: params,
-    })
+  logout(params: ILogoutParams): Promise<null> {
+    return authModule.logout(this.client, params)
   }
 
-  getUserInfo() {
-    return this.client.request<IUserResult>({
-      url: USER_HTTP.getUserInfo.path,
-      method: USER_HTTP.getUserInfo.method,
-    })
+  getUserInfo(): Promise<IUserResult> {
+    return userModule.getUserInfo(this.client)
   }
 
-  updateUserInfo(params: IUpdateUserInfoParams) {
-    return this.client.request<IUserResult>({
-      url: USER_HTTP.updateUserInfo.path,
-      method: USER_HTTP.updateUserInfo.method,
-      data: params,
-    })
+  updateUserInfo(params: IUpdateUserInfoParams): Promise<IUserResult> {
+    return userModule.updateUserInfo(this.client, params)
   }
 
-  createUploadToken(params: ICreateUploadSessionParams) {
-    return this.client.request<ICreateUploadSessionResult>({
-      url: FILE_RESOURCE_HTTP.createUploadToken.path,
-      method: FILE_RESOURCE_HTTP.createUploadToken.method,
-      data: params,
-    })
+  createUploadToken(params: ICreateUploadSessionParams): Promise<ICreateUploadSessionResult> {
+    return uploadModule.createUploadToken(this.client, params)
   }
 
-  completeUpload(params: ICompleteUploadParams) {
-    return this.client.request<IFileResourceResult>({
-      url: FILE_RESOURCE_HTTP.completeUpload.path.replace(':uploadId', params.uploadId),
-      method: FILE_RESOURCE_HTTP.completeUpload.method,
-      data: params,
-    })
+  completeUpload(params: ICompleteUploadParams): Promise<IFileResourceResult> {
+    return uploadModule.completeUpload(this.client, params)
   }
 
-  getFileResource(params: IGetFileResourceParams) {
-    return this.client.request<IFileResourceResult | null>({
-      url: FILE_RESOURCE_HTTP.getFileResource.path.replace(':id', params.id),
-      method: FILE_RESOURCE_HTTP.getFileResource.method,
-    })
+  getFileResource(params: IGetFileResourceParams): Promise<IFileResourceResult | null> {
+    return fileResourceModule.getFileResource(this.client, params)
   }
 }
 
