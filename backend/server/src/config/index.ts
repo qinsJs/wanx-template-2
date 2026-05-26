@@ -66,7 +66,7 @@ export const config = {
         },
         local: {
             basePath: './uploads',
-            localFileStorageBaseUrl: env.localFileStorageBaseUrl ?? 'http://127.0.0.1:52611/fs',
+            localFileStorageBaseUrl: env.localFileStorageBaseUrl ?? 'http://127.0.0.1:52611/api',
         },
     },
     captcha: {

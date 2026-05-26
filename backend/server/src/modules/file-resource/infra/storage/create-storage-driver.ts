@@ -1,0 +1,52 @@
+import type { Hono } from 'hono'
+import type { IAuthSessionStore, IFileResourceRepository, IStorageDriver, IUploadSessionStore } from '@wanx/domain'
+import type { FileResourceDriver } from '#/config/index.js'
+import { createLocalStorageDriver } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import { mountLocalStorageHttp } from '#/modules/file-resource/infra/storage/mount-local-storage-http.js'
+
+export interface StorageRuntime {
+  driver: IStorageDriver
+  mount?: (api: Hono) => void
+}
+
+export interface StorageDriverFactoryOptions {
+  driver: FileResourceDriver
+  uploadTtlSeconds: number
+  local: {
+    basePath: string
+    localFileStorageBaseUrl: string
+  }
+  uploadSessionStore: IUploadSessionStore
+  authSessionStore: IAuthSessionStore
+  fileResourceRepo: IFileResourceRepository
+}
+
+export function createStorageRuntime(options: StorageDriverFactoryOptions): StorageRuntime {
+  switch (options.driver) {
+    case 'local': {
+      const driver = createLocalStorageDriver({
+        basePath: options.local.basePath,
+        localFileStorageBaseUrl: options.local.localFileStorageBaseUrl,
+        uploadTtlSeconds: options.uploadTtlSeconds,
+      })
+
+      return {
+        driver,
+        mount(api) {
+          mountLocalStorageHttp({
+            api,
+            basePath: options.local.basePath,
+            storageDriver: driver,
+            uploadSessionStore: options.uploadSessionStore,
+            authSessionStore: options.authSessionStore,
+            fileResourceRepo: options.fileResourceRepo,
+          })
+        },
+      }
+    }
+    case 'alioss':
+      throw new Error('AliOSS storage driver is not implemented yet')
+    default:
+      throw new Error(`Unsupported file resource driver: ${options.driver satisfies never}`)
+  }
+}

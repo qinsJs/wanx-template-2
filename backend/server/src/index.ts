@@ -5,6 +5,7 @@ import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
 import { connectRedis, disconnectRedis } from '#/infra/redis/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
+import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
 import { createCaptchaModule } from '#/modules/captcha/index.js'
 import { createFileResourceModule } from '#/modules/file-resource/index.js'
 import { createUserModule } from '#/modules/user/index.js'
@@ -18,6 +19,8 @@ const repos: IAppRepositories = createRepositories(database.db)
 const authUserUnitOfWork = createAuthUserUnitOfWork(database.db)
 const redis = await connectRedis()
 
+const authSessionStore = new RedisAuthSessionStore(redis, config.name)
+
 const captchaModule = createCaptchaModule({
   redis,
   redisKeyPrefix: config.name,
@@ -28,6 +31,7 @@ const fileResourceModule = createFileResourceModule({
   redis,
   redisKeyPrefix: config.name,
   repos,
+  authSessionStore,
   fileResource: config.fileResource,
 })
 const authModule = createAuthModule({
@@ -37,6 +41,7 @@ const authModule = createAuthModule({
   captchaModule,
   redisKeyPrefix: config.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,
+  sessionStore: authSessionStore,
 })
 
 userModule.bindAuth(authModule)

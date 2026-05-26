@@ -1,6 +1,6 @@
 import type { Hono } from 'hono'
 import type { ServerModule } from '#/core/types.js'
-import type { IAuthUserRepository, IAuthUserUnitOfWork } from '@wanx/domain'
+import type { IAuthUserRepository, IAuthUserUnitOfWork, IAuthSessionStore } from '@wanx/domain'
 import type { RedisClient } from '#/infra/redis/client.js'
 import type { CaptchaModule } from '#/modules/captcha/module.js'
 import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
@@ -15,6 +15,7 @@ export interface AuthModuleOptions {
   captchaModule: CaptchaModule
   redisKeyPrefix: string
   sessionTtlSeconds: number
+  sessionStore?: IAuthSessionStore
 }
 
 export class AuthModule implements ServerModule {
@@ -37,7 +38,8 @@ export class AuthModule implements ServerModule {
     this.moduleDeps = {
       authRepo: this.options.authRepo,
       authUserUnitOfWork: this.options.authUserUnitOfWork,
-      sessionStore: new RedisAuthSessionStore(this.options.redis, this.options.redisKeyPrefix),
+      sessionStore: this.options.sessionStore
+        ?? new RedisAuthSessionStore(this.options.redis, this.options.redisKeyPrefix),
       captchaFacade: this.options.captchaModule.captchaFacade,
       sessionTtlSeconds: this.options.sessionTtlSeconds,
     }

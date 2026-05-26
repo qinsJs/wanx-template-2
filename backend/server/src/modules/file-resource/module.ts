@@ -1,5 +1,5 @@
 import type { Hono } from 'hono'
-import type { IAppRepositories } from '@wanx/domain'
+import type { IAppRepositories, IAuthSessionStore } from '@wanx/domain'
 import type { RedisClient } from '#/infra/redis/client.js'
 import type { ServerModule } from '#/core/types.js'
 import { createStorageRuntime } from '#/modules/file-resource/infra/storage/create-storage-driver.js'
@@ -12,6 +12,7 @@ export interface FileResourceModuleOptions {
   redis: RedisClient
   redisKeyPrefix: string
   repos: IAppRepositories
+  authSessionStore: IAuthSessionStore
   fileResource: {
     driver: 'local' | 'alioss'
     maxUploadSize: number
@@ -42,6 +43,7 @@ export class FileResourceModule implements ServerModule {
       uploadTtlSeconds: this.options.fileResource.uploadSessionTtlSeconds,
       local: this.options.fileResource.local,
       uploadSessionStore,
+      authSessionStore: this.options.authSessionStore,
       fileResourceRepo: this.options.repos.fileResourceRepo,
     })
 
