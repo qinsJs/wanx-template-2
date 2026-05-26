@@ -1,33 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { TextButton } from '@wanx/web/components'
-import { handleMyError } from '@wanx/web/error'
-import { showSuccess } from '@wanx/web/util'
-import { resetAuthBootstrap } from '@/init'
-import { AUTH_PAGE } from '@/router/use-navigation'
-import { getServiceMode } from '@/service'
-import { useAuthStore, useUserStore } from '@/stores'
-import { isDebugPanelEnabled } from '../config'
-import { useDebugTabs } from '../composables/use-debug-tabs'
 import { useDraggableFloat } from '../composables/use-draggable-float'
-import { clearActionLogs, useActionLogs } from '../service/action-log'
-import { resetLocalDemoData } from '../service/reset-local-data'
-import DebugTabBar from './DebugTabBar.vue'
-import ActionLogTab from './tabs/ActionLogTab.vue'
-import OverviewTab from './tabs/OverviewTab.vue'
-
-const enabled = isDebugPanelEnabled()
-
-const router = useRouter()
-const auth = useAuthStore()
-const user = useUserStore()
-const actionLogs = useActionLogs()
+import DebugPanelBody from './DebugPanelBody.vue'
 
 const open = ref(false)
-const loading = ref(false)
-
-const { tabs, activeTab, setActiveTab } = useDebugTabs()
 
 const {
   position,
@@ -46,36 +22,16 @@ const {
   },
 })
 
-const isLocalMode = computed(() => getServiceMode() === 'local')
-
 const floatStyle = computed(() => ({
   left: `${position.value.x}px`,
   top: `${position.value.y}px`,
 }))
 
 const triggerFaded = computed(() => !dragging.value && !hovered.value && !open.value)
-
-async function handleResetLocalData() {
-  loading.value = true
-  try {
-    await resetLocalDemoData()
-    auth.logout()
-    user.clearUserInfo()
-    resetAuthBootstrap()
-    clearActionLogs()
-    showSuccess('本地数据已清空')
-    open.value = false
-    await router.replace({ name: AUTH_PAGE })
-  } catch (error) {
-    handleMyError(error)
-  } finally {
-    loading.value = false
-  }
-}
 </script>
 
 <template>
-  <div v-if="enabled" class="debug-float" :style="floatStyle">
+  <div class="debug-float" :style="floatStyle">
     <button
       type="button"
       class="debug-float__trigger"
@@ -119,24 +75,7 @@ async function handleResetLocalData() {
           <button type="button" class="debug-panel__close" @click="open = false">×</button>
         </header>
 
-        <DebugTabBar
-          :tabs="tabs"
-          :active-tab="activeTab"
-          :action-log-count="actionLogs.length"
-          @change="setActiveTab"
-        />
-
-        <div
-          class="debug-panel__body"
-          :class="{ 'debug-panel__body--actions': activeTab === 'actions' }"
-        >
-          <OverviewTab v-if="activeTab === 'overview'" />
-          <ActionLogTab v-else-if="activeTab === 'actions'" />
-        </div>
-
-        <footer v-if="isLocalMode && activeTab === 'actions'" class="debug-panel__footer">
-          <TextButton :disabled="loading" @click="handleResetLocalData"> 清空本地数据 </TextButton>
-        </footer>
+        <DebugPanelBody />
       </aside>
     </Transition>
   </div>
@@ -256,25 +195,6 @@ async function handleResetLocalData() {
 
 .debug-panel__close:hover {
   opacity: 1;
-}
-
-.debug-panel__body {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: 12px 14px 14px;
-}
-
-.debug-panel__body--actions {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.debug-panel__footer {
-  padding: 12px 14px;
-  border-top: 1px solid var(--color-border);
-  flex-shrink: 0;
 }
 
 .debug-panel-enter-active,

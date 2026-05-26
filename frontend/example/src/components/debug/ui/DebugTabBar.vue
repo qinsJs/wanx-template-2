@@ -39,9 +39,9 @@ function getTabLabel(tab: { id: DebugTabId; label: string }, actionLogCount: num
 <style scoped>
 .debug-tab-bar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  padding: 0 14px 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--color-border);
   flex-shrink: 0;
 }

@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getApiBaseUrl, getServiceMode, getServiceModeLabel } from '@/service'
 import { useAuthStore, useUserStore } from '@/stores'
-import { isDebugPanelEnabled } from '../../config'
+import { isDebugAvailable, isDebugFeatureOn } from '../../config'
 import { formatJson } from '../../lib/format'
 import DebugJsonBlock from '../DebugJsonBlock.vue'
 
@@ -16,7 +16,8 @@ const modeLabel = getServiceModeLabel(getServiceMode())
 const envInfo = computed(() => ({
   mode: modeLabel,
   apiBaseUrl: getApiBaseUrl(),
-  debugPanel: isDebugPanelEnabled(),
+  debugAvailable: isDebugAvailable(),
+  floatingPanel: isDebugFeatureOn('floatingPanel'),
   viteProxy: '/api → http://localhost:52611',
 }))
 
