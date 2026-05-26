@@ -1,6 +1,6 @@
 import { configureServiceCreation, getServiceMode } from '@/service'
 import { isDebugPanelEnabled } from './config'
-import { createActionLogProxy } from './action-log-proxy'
+import { createActionLogProxy } from './service/action-log-proxy'
 
 export function setupDebug(): void {
   if (!isDebugPanelEnabled()) {

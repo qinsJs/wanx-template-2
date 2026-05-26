@@ -6,7 +6,7 @@ import {
   loadFloatPosition,
   saveFloatPosition,
   type FloatPosition,
-} from './float-position'
+} from '../lib/persistence'
 
 interface UseDraggableFloatOptions {
   onClick?: () => void

@@ -1,11 +1,12 @@
-const STORAGE_KEY = 'WANX-EXAMPLE-DEBUG-FLOAT-POSITION'
-const TRIGGER_SIZE = 48
-const DRAG_THRESHOLD = 4
+import { DEBUG_STORAGE_KEYS, DEFAULT_DEBUG_TAB, isDebugTabId, type DebugTabId } from './constants'
 
 export interface FloatPosition {
   x: number
   y: number
 }
+
+const TRIGGER_SIZE = 48
+const DRAG_THRESHOLD = 4
 
 function getDefaultPosition(): FloatPosition {
   return {
@@ -23,7 +24,7 @@ export function clampFloatPosition(x: number, y: number): FloatPosition {
 
 export function loadFloatPosition(): FloatPosition {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(DEBUG_STORAGE_KEYS.floatPosition)
     if (!raw) {
       return getDefaultPosition()
     }
@@ -40,7 +41,7 @@ export function loadFloatPosition(): FloatPosition {
 }
 
 export function saveFloatPosition(position: FloatPosition): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(position))
+  localStorage.setItem(DEBUG_STORAGE_KEYS.floatPosition, JSON.stringify(position))
 }
 
 export function getPanelPlacement(position: FloatPosition) {
@@ -50,6 +51,23 @@ export function getPanelPlacement(position: FloatPosition) {
     openUp: position.y > window.innerHeight / 2,
     alignRight: position.x + panelWidth > window.innerWidth - 20,
   }
+}
+
+export function loadActiveTab(): DebugTabId {
+  try {
+    const raw = localStorage.getItem(DEBUG_STORAGE_KEYS.activeTab)
+    if (isDebugTabId(raw)) {
+      return raw
+    }
+  } catch {
+    // ignore invalid cache
+  }
+
+  return DEFAULT_DEBUG_TAB
+}
+
+export function saveActiveTab(tab: DebugTabId): void {
+  localStorage.setItem(DEBUG_STORAGE_KEYS.activeTab, tab)
 }
 
 export { TRIGGER_SIZE, DRAG_THRESHOLD }
