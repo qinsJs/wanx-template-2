@@ -1,8 +1,7 @@
 import { serve } from '@hono/node-server'
-import type { IAppRepositories } from '@wanx/domain'
-import { createRepositories, createSqliteDatabaseContext, createAuthUserUnitOfWork } from 'drizzle-sqlite'
 import { bootstrapApp } from '#/core/app.js'
 import { config } from '#/config/index.js'
+import { createDatabaseRuntime } from '#/infra/database/index.js'
 import { connectRedis, disconnectRedis } from '#/infra/redis/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
 import { RedisAuthSessionStore } from '#/modules/auth/infra/redis-auth-session-store.js'
@@ -10,13 +9,8 @@ import { createCaptchaModule } from '#/modules/captcha/index.js'
 import { createFileResourceModule } from '#/modules/file-resource/index.js'
 import { createUserModule } from '#/modules/user/index.js'
 
-if (config.database.driver !== 'sqlite') {
-  throw new Error(`Unsupported database driver: ${config.database.driver}`)
-}
-
-const database = createSqliteDatabaseContext(config.database.sqlite.file)
-const repos: IAppRepositories = createRepositories(database.db)
-const authUserUnitOfWork = createAuthUserUnitOfWork(database.db)
+const database = await createDatabaseRuntime()
+const { repos, authUserUnitOfWork } = database
 const redis = await connectRedis()
 
 const authSessionStore = new RedisAuthSessionStore(redis, config.name)
@@ -56,11 +50,12 @@ serve({
 }, (info) => {
   console.log(`Server is running on http://127.0.0.1:${info.port}`)
   console.log(`API prefix: ${config.server.apiPrefix}`)
+  console.log(`Database driver: ${config.database.driver}`)
 })
 
 process.on('SIGINT', async () => {
   await app.dispose()
-  database.dispose()
+  await database.dispose()
   await disconnectRedis()
   process.exit(0)
 })

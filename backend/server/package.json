@@ -4,7 +4,11 @@
   "scripts": {
     "dev": "tsx watch --conditions=development src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "db:generate": "pnpm --filter drizzle-pg db:generate",
+    "db:migrate": "pnpm --filter drizzle-pg db:migrate",
+    "db:push": "pnpm --filter drizzle-pg db:push",
+    "db:studio": "pnpm --filter drizzle-pg db:studio"
   },
   "imports": {
     "#/*": {
@@ -18,6 +22,7 @@
     "@hono/zod-validator": "^0.8.0",
     "contracts": "workspace:*",
     "@wanx/domain": "workspace:*",
+    "drizzle-pg": "workspace:*",
     "drizzle-sqlite": "workspace:*",
     "dotenv": "^17.4.2",
     "hono": "^4.12.21",

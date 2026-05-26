@@ -4,7 +4,7 @@ export type DatabaseDriver = 'sqlite' | 'pg'
 
 function readDatabaseDriver(value: string | undefined): DatabaseDriver {
     if (value === 'sqlite' || value === 'pg') return value
-    return 'sqlite'
+    return 'pg'
 }
 
 export type FileResourceDriver = 'alioss' | 'local'
