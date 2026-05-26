@@ -1,15 +1,16 @@
 import { useAuthStore } from '@/stores'
-import { createActionLogProxy } from './legacy/actions-log-proxy'
 import { createHttpService } from './http'
-import { createLocalService, type LocalService } from './local'
+import { createLocalService } from './local'
 import { getServiceMode } from './config'
 import type { AppService, TokenGetter } from './types'
 
 export type { AppService, ServiceMode } from './types'
 export { getServiceMode, getApiBaseUrl, getServiceModeLabel } from './config'
 
+type ServiceCreator = (service: AppService) => AppService
+
 let instance: AppService | undefined
-let localServiceInstance: LocalService | undefined
+let serviceCreator: ServiceCreator | undefined
 
 function createTokenGetter(): TokenGetter {
   return () => useAuthStore().token || null
@@ -19,24 +20,15 @@ function createService(): AppService {
   const getToken = createTokenGetter()
   const mode = getServiceMode()
 
-  switch (mode) {
-    case 'local': {
-      const localService = createLocalService(getToken)
-      localServiceInstance = localService
-      return createActionLogProxy(localService, { name: 'LocalService' })
-    }
-    case 'http':
-      return createHttpService(getToken)
-    default:
-      throw new Error(`无效的 service mode: ${mode satisfies never}`)
-  }
+  const service =
+    mode === 'local' ? createLocalService(getToken) : createHttpService(getToken)
+
+  return serviceCreator ? serviceCreator(service) : service
 }
 
-export async function resetLocalDemoData(): Promise<void> {
-  if (getServiceMode() !== 'local' || !localServiceInstance) {
-    throw new Error('仅 local 模式可清空本地数据')
-  }
-  await localServiceInstance.resetDemoData()
+export function configureServiceCreation(creator: ServiceCreator | undefined): void {
+  serviceCreator = creator
+  instance = undefined
 }
 
 export function getAppService(): AppService {

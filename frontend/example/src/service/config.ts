@@ -9,7 +9,7 @@ export function getServiceMode(): ServiceMode {
 }
 
 export function getApiBaseUrl(): string {
-  return import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:52611/api'
+  return import.meta.env.VITE_API_BASE_URL || '/api'
 }
 
 export function getServiceModeLabel(mode: ServiceMode): string {
