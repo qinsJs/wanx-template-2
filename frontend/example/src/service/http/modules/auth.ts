@@ -5,7 +5,7 @@ import {
   type ILogoutParams,
   type IRegisterByAccountParams,
 } from 'contracts'
-import type { AppHttpClient } from './client'
+import type { AppHttpClient } from '../create-http-client'
 
 export function loginByAccount(client: AppHttpClient, params: ILoginByAccountParams) {
   return client.request<IAuthSessionResult>({

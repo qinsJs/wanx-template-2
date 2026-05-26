@@ -5,7 +5,7 @@ import {
   type ICreateUploadSessionResult,
   type IFileResourceResult,
 } from 'contracts'
-import type { AppHttpClient } from './client'
+import type { AppHttpClient } from '../create-http-client'
 
 export function createUploadToken(client: AppHttpClient, params: ICreateUploadSessionParams) {
   return client.request<ICreateUploadSessionResult>({

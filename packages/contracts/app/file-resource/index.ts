@@ -4,6 +4,7 @@ import type { createUploadToken } from './createUploadToken.js'
 import type { getFileResource } from './getFileResource.js'
 
 export * from './types.js'
+export * from './storage.js'
 export * from './createUploadToken.js'
 export * from './completeUpload.js'
 export * from './abortUpload.js'

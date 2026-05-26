@@ -17,7 +17,7 @@ import { createAppHttpClient } from './create-http-client'
 import * as authModule from './modules/auth'
 import * as captchaModule from './modules/captcha'
 import * as fileResourceModule from './modules/file-resource'
-import type { AppHttpClient } from './modules/client'
+import type { AppHttpClient } from './create-http-client'
 import * as uploadModule from './modules/upload'
 import * as userModule from './modules/user'
 

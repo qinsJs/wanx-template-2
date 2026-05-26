@@ -1,10 +1,7 @@
-import type { IFileResourceResult } from 'contracts'
+import { MAX_AVATAR_UPLOAD_SIZE, UPLOAD_SESSION_ID_HEADER, type IFileResourceResult } from 'contracts'
 import { ToastError } from '@wanx/web/error'
-import { resolveStorageRequestUrl } from '@/lib/resolve-storage-url'
 import { getServiceMode, type AppService } from '@/service'
 import { stageLocalUploadBlob } from '@/service/local/memory'
-
-const MAX_AVATAR_SIZE = 5 * 1024 * 1024
 
 export function assertAvatarFile(file: File | null): asserts file is File {
   if (!file) {
@@ -15,8 +12,9 @@ export function assertAvatarFile(file: File | null): asserts file is File {
     throw new ToastError('头像仅支持图片格式')
   }
 
-  if (file.size > MAX_AVATAR_SIZE) {
-    throw new ToastError('头像大小不能超过 5MB')
+  if (file.size > MAX_AVATAR_UPLOAD_SIZE) {
+    const mb = MAX_AVATAR_UPLOAD_SIZE / 1024 / 1024
+    throw new ToastError('头像不能超过' + mb + 'MB')
   }
 }
 
@@ -34,26 +32,31 @@ export async function uploadAvatarFile(
   })
 
   if (getServiceMode() === 'http') {
-    const uploadUrl = resolveStorageRequestUrl(session.uploadUrl)
-    if (!uploadUrl) {
+    if (!session.uploadUrl) {
       throw new ToastError('上传地址无效')
     }
 
+    const headers: Record<string, string> = {
+      ...(session.headers ?? {}),
+      [UPLOAD_SESSION_ID_HEADER]: session.uploadId,
+      'Content-Type': file.type,
+    }
+
     try {
-      const response = await fetch(uploadUrl, {
+      const response = await fetch(session.uploadUrl, {
         method: session.method,
-        headers: session.headers,
+        headers,
         body: file,
       })
 
       if (!response.ok) {
-        throw new ToastError('头像上传失败')
+        throw new ToastError(`头像上传失败 (${response.status})`)
       }
     } catch (error) {
       if (error instanceof ToastError) {
         throw error
       }
-      throw new ToastError('头像上传失败，请确认 backend 已启动且 vite proxy 可用')
+      throw new ToastError('头像上传失败，请确认 backend 已启动')
     }
   } else {
     stageLocalUploadBlob(session.uploadId, file)

@@ -34,6 +34,7 @@ export async function registerByAccount(
     account: params.account,
     password: params.password,
     nickname: params.nickname,
+    avatarResourceId: params.avatarResourceId,
   })
   await userRepo.create(user)
 

@@ -1,6 +1,6 @@
 import { CAPTCHA_HTTP } from 'contracts'
 import type { AppService } from '../../types'
-import type { AppHttpClient } from './client'
+import type { AppHttpClient } from '../create-http-client'
 
 export function getCaptcha(client: AppHttpClient) {
   return client.request<Awaited<ReturnType<AppService['getCaptcha']>>>({

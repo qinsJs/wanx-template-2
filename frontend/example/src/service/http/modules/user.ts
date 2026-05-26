@@ -1,5 +1,5 @@
 import { USER_HTTP, type IUpdateUserInfoParams, type IUserResult } from 'contracts'
-import type { AppHttpClient } from './client'
+import type { AppHttpClient } from '../create-http-client'
 
 export function getUserInfo(client: AppHttpClient) {
   return client.request<IUserResult>({

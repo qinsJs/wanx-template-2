@@ -1,4 +1,7 @@
 export { initAuthPage } from './init-auth-page'
 export { clearAuthAvatarPreview, setAuthAvatarFile } from './manage-auth-avatar'
 export { refreshAuthCaptcha } from './refresh-auth-captcha'
+export type { AuthFormDeps } from './auth-form-deps'
+export { submitLoginForm } from './submit-login-form'
+export { submitRegisterForm } from './submit-register-form'
 export { submitAuthFormWithRecovery } from './submit-auth-form'
