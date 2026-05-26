@@ -6,6 +6,7 @@ import { config } from '#/config/index.js'
 import { connectRedis, disconnectRedis } from '#/infra/redis/index.js'
 import { createAuthModule } from '#/modules/auth/index.js'
 import { createCaptchaModule } from '#/modules/captcha/index.js'
+import { createFileResourceModule } from '#/modules/file-resource/index.js'
 import { createUserModule } from '#/modules/user/index.js'
 
 if (config.database.driver !== 'sqlite') {
@@ -23,6 +24,12 @@ const captchaModule = createCaptchaModule({
   ...config.captcha,
 })
 const userModule = createUserModule(repos)
+const fileResourceModule = createFileResourceModule({
+  redis,
+  redisKeyPrefix: config.name,
+  repos,
+  fileResource: config.fileResource,
+})
 const authModule = createAuthModule({
   redis,
   authRepo: repos.authUserRepo,
@@ -34,7 +41,7 @@ const authModule = createAuthModule({
 
 userModule.bindAuth(authModule)
 
-const app = await bootstrapApp([captchaModule, userModule, authModule], {
+const app = await bootstrapApp([captchaModule, userModule, fileResourceModule, authModule], {
   apiPrefix: config.server.apiPrefix,
 })
 

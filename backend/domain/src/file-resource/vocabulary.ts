@@ -13,7 +13,7 @@ export const FILE_RESOURCE_TYPES = [
 export type FileResourceType = (typeof FILE_RESOURCE_TYPES)[number]
 
 /** 文件使用场景。 */
-export const FILE_RESOURCE_SCENES = ['avatar', 'article', 'video', 'attachment'] as const
+export const FILE_RESOURCE_SCENES = ['avatar', 'project-attachment'] as const
 export type FileResourceScene = (typeof FILE_RESOURCE_SCENES)[number]
 
 /** 文件资源访问策略。 */

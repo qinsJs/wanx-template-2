@@ -44,6 +44,7 @@ export const config = {
     fileResource: {
         driver: readFileResourceDriver(env.fileResourceDriver),
         maxUploadSize: 1024 * 1024 * 10, // 10MB
+        uploadSessionTtlSeconds: 3600,
         alioss: {
             accessKeyId: env.aliossAccessKeyId,
             accessKeySecret: env.aliossAccessKeySecret,
@@ -65,6 +66,7 @@ export const config = {
         },
         local: {
             basePath: './uploads',
+            localFileStorageBaseUrl: env.localFileStorageBaseUrl ?? 'http://127.0.0.1:52611/fs',
         },
     },
     captcha: {

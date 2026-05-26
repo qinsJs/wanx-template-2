@@ -30,7 +30,14 @@ export function resolveFileResourceType(mimeType: string): FileResourceType {
 
 /** 根据场景推断默认访问策略。 */
 export function resolveVisibilityForScene(scene: FileResourceScene): FileResourceVisibility {
-  return scene === 'attachment' ? 'private' : 'public'
+  // return scene === 'attachment' ? 'private' : 'public'
+
+  switch (scene) {
+    case 'avatar':
+      return 'public'
+    default:
+      return 'private'
+  }
 }
 
 /** 生成存储 objectKey（不含 bucket / 根目录前缀）。 */

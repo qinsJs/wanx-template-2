@@ -25,5 +25,5 @@ export interface IFileResourceRepository {
   create(data: ICreateFileResourceData): Promise<IFileResourceModel>
   get(id: string): Promise<IFileResourceModel | null>
   findByObjectKey(objectKey: string): Promise<IFileResourceModel | null>
-  findByChecksum?(checksum: string): Promise<IFileResourceModel | null>
+  findByChecksum(checksum: string): Promise<IFileResourceModel | null>
 }

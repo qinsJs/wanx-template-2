@@ -25,6 +25,7 @@ export const env = {
   redisDatabase: readNumber('REDIS_DATABASE'),
 
   fileResourceDriver: readString('FILE_RESOURCE_DRIVER'),
+  localFileStorageBaseUrl: readString('LOCAL_FILE_STORAGE_BASE_URL'),
 
   aliossAccessKeyId: readString('ALIOSS_ACCESS_KEY_ID'),
   aliossAccessKeySecret: readString('ALIOSS_ACCESS_KEY_SECRET'),
