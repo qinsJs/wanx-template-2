@@ -1,13 +1,36 @@
+/**
+ * 本地 storage 对外 URL 拼接（server 内部实现）。
+ *
+ * ## 两条 HTTP 路径，职责不同
+ *
+ * | 路径 | 方法 | 参数 | 用途 |
+ * |------|------|------|------|
+ * | `/storage/objects` | PUT | 逻辑 objectKey | 上传 API，校验上传会话 |
+ * | `/storage/files`   | GET | 物理路径 `{uploadDir}/{objectKey}` | 仅 dev fallback 读盘 |
+ *
+ * 二者同属 `/storage/` 命名空间，但语义 deliberately 分离：
+ * - **objects**：面向 API 的抽象资源标识（与 DB / domain 中 objectKey 一致）
+ * - **files**：面向磁盘的物理路径（与 `./uploads/{uploadDir}/...` 一致）
+ *
+ * ## env 与 URL
+ *
+ * - `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN`：上传 URL 的域名，留空 → `http://127.0.0.1:{SERVER_PORT}`
+ * - `LOCAL_FILE_STORAGE_RESOURCE_PREFIX`：访问 URL 前缀（openresty / nginx），留空 → Node 走 `/storage/files`
+ *
+ * 示例（apiPrefix=`/api`，无 env）：
+ * - 上传：`http://127.0.0.1:52611/api/storage/objects/avatar/2026-05-26/uuid.jpg`
+ * - 访问：`http://127.0.0.1:52611/api/storage/files/wanx-template-2/open/avatar/2026-05-26/uuid.jpg`
+ */
 import {
   buildPhysicalStoragePath,
   resolveUploadDirForObjectKey,
 } from '#/modules/file-resource/infra/storage/storage-path.js'
 
-/** 本地上传 API 相对路径（挂载在 apiPrefix 下）。 */
+/** 上传 API：PUT，路径参数为逻辑 objectKey。 */
 export const LOCAL_STORAGE_UPLOAD_HTTP_PATH = '/storage/objects'
 
-/** 本地文件访问 fallback 相对路径（仅未配置 resourcePrefix 时挂载）。 */
-export const LOCAL_STORAGE_FILES_HTTP_PATH = '/files'
+/** 读文件 fallback：GET，路径参数为物理路径；配置 resourcePrefix 时不挂载。 */
+export const LOCAL_STORAGE_FILES_HTTP_PATH = '/storage/files'
 
 export interface LocalStorageUrlContext {
   uploadDomain?: string
@@ -64,7 +87,7 @@ export function buildUploadObjectUrl(
   return `${origin}${apiPrefix}${LOCAL_STORAGE_UPLOAD_HTTP_PATH}/${encoded}`
 }
 
-/** 访问 URL：有 resourcePrefix 时走外部静态；否则走 Node fallback 路径。 */
+/** 访问 URL：有 resourcePrefix 时走外部静态；否则 {origin}{apiPrefix}/storage/files/{uploadDir}/{objectKey} */
 export function buildAccessObjectUrl(
   ctx: LocalStorageUrlContext,
   uploadDir: string,

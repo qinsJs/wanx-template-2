@@ -87,13 +87,13 @@ frontend/
 | 变量 | 作用 | 留空时 |
 |------|------|--------|
 | `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN` | 上传 URL 的域名前缀 | `http://127.0.0.1:{SERVER_PORT}` |
-| `LOCAL_FILE_STORAGE_RESOURCE_PREFIX` | 资源访问前缀（openresty / nginx） | Node 挂载 `GET /api/files/...` |
+| `LOCAL_FILE_STORAGE_RESOURCE_PREFIX` | 资源访问前缀（openresty / nginx） | Node 挂载 `GET /api/storage/files/...` |
 
 响应 URL 规则：
 
 - **上传**：`{uploadDomain}{apiPrefix}/storage/objects/{objectKey}`
 - **访问（有 resourcePrefix）**：`{resourcePrefix}/{uploadDir}/{objectKey}`，Node 不挂载读文件
-- **访问（无 resourcePrefix）**：`{uploadDomain}{apiPrefix}/files/{uploadDir}/{objectKey}`，Node fallback 读盘
+- **访问（无 resourcePrefix）**：`{uploadDomain}{apiPrefix}/storage/files/{uploadDir}/{objectKey}`，Node fallback 读盘
 
 ## 环境变量参考
 
