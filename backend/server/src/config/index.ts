@@ -40,8 +40,10 @@ function readAppName(): string {
 
 const appName = readAppName()
 const serverPort = env.serverPort ?? 52611
-const publicUploadPrefix = resolveStoragePrefix(env.aliossPublicUploadPrefix, appName)
-const privateUploadPrefix = resolveStoragePrefix(env.aliossPrivateUploadPrefix, appName)
+const publicUploadPrefix = resolveStoragePrefix(env.publicUploadPrefix, appName)
+const privateUploadPrefix = resolveStoragePrefix(env.privateUploadPrefix, appName)
+const publicUploadDir = `${publicUploadPrefix}/open`
+const privateUploadDir = `${privateUploadPrefix}/protect`
 
 export const config = {
   app: {
@@ -76,17 +78,19 @@ export const config = {
     driver: readFileResourceDriver(env.fileResourceDriver),
     maxUploadSize: 1024 * 1024 * 10,
     uploadSessionTtlSeconds: 3600,
+    publicUploadPrefix,
+    privateUploadPrefix,
     alioss: {
       accessKeyId: env.aliossAccessKeyId,
       accessKeySecret: env.aliossAccessKeySecret,
       public: {
-        uploadDir: `${publicUploadPrefix}/open`,
+        uploadDir: publicUploadDir,
         bucket: env.aliossPublicBucket,
         endpoint: env.aliossPublicEndpoint,
         cdnDomain: env.aliossPublicCdnDomain,
       },
       private: {
-        uploadDir: `${privateUploadPrefix}/protect`,
+        uploadDir: privateUploadDir,
         bucket: env.aliossPrivateBucket,
         endpoint: env.aliossPrivateEndpoint,
         cdnDomain: env.aliossPrivateCdnDomain,
@@ -97,6 +101,12 @@ export const config = {
       basePath: './uploads',
       localFileStorageBaseUrl:
         env.localFileStorageBaseUrl ?? `http://127.0.0.1:${serverPort}/api`,
+      public: {
+        uploadDir: publicUploadDir,
+      },
+      private: {
+        uploadDir: privateUploadDir,
+      },
     },
   },
   captcha: {

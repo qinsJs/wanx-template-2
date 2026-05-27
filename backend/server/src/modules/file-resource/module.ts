@@ -7,6 +7,7 @@ import { RedisUploadSessionStore } from '#/modules/file-resource/infra/redis-upl
 import { registerFileResourceRoutes } from '#/modules/file-resource/routes.js'
 import type { FileResourceModuleDeps } from '#/modules/file-resource/types.js'
 import type { AliOssStorageConfig } from '#/modules/file-resource/infra/storage/alioss-storage-driver.js'
+import type { LocalStoragePathOptions } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
 import { createFileResourceUseCases } from '#/modules/file-resource/use-cases/create-use-cases.js'
 
 export interface FileResourceModuleOptions {
@@ -18,8 +19,7 @@ export interface FileResourceModuleOptions {
     driver: 'local' | 'alioss'
     maxUploadSize: number
     uploadSessionTtlSeconds: number
-    local: {
-      basePath: string
+    local: LocalStoragePathOptions & {
       localFileStorageBaseUrl: string
     }
     alioss: AliOssStorageConfig

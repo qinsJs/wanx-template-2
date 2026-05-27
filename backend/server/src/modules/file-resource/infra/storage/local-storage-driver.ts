@@ -10,19 +10,36 @@ import {
   type PutObjectParams,
   type UploadTokenResult,
 } from '@wanx/domain'
+import { resolveUploadDirForObjectKey } from '#/modules/file-resource/infra/storage/storage-path.js'
+
+export interface LocalStorageUploadDirConfig {
+  uploadDir: string
+}
 
 export interface LocalStorageDriverOptions {
   basePath: string
   localFileStorageBaseUrl: string
   uploadTtlSeconds: number
+  public: LocalStorageUploadDirConfig
+  private: LocalStorageUploadDirConfig
 }
 
-function resolveObjectPath(basePath: string, objectKey: string): string {
+export type LocalStoragePathOptions = Pick<
+  LocalStorageDriverOptions,
+  'basePath' | 'public' | 'private'
+>
+
+function resolveObjectPath(options: LocalStoragePathOptions, objectKey: string): string {
+  const uploadDir = resolveUploadDirForObjectKey(
+    objectKey,
+    options.public.uploadDir,
+    options.private.uploadDir,
+  )
   const normalized = path.normalize(objectKey).replace(/^(\.\.(\/|\\|$))+/, '')
   if (normalized.includes('..')) {
     throw new Error('Invalid objectKey')
   }
-  return path.join(basePath, normalized)
+  return path.join(options.basePath, uploadDir, normalized)
 }
 
 export function encodeStorageObjectKey(objectKey: string): string {
@@ -35,7 +52,12 @@ export function buildStorageObjectUrl(localFileStorageBaseUrl: string, objectKey
 }
 
 export function createLocalStorageDriver(options: LocalStorageDriverOptions): IStorageDriver {
-  const { basePath, localFileStorageBaseUrl, uploadTtlSeconds } = options
+  const { localFileStorageBaseUrl, uploadTtlSeconds } = options
+  const pathOptions: LocalStoragePathOptions = {
+    basePath: options.basePath,
+    public: options.public,
+    private: options.private,
+  }
 
   return {
     async createUploadToken(input: CreateUploadTokenParams): Promise<UploadTokenResult> {
@@ -55,7 +77,7 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
     },
 
     async putObject(input: PutObjectParams) {
-      const filePath = resolveObjectPath(basePath, input.objectKey)
+      const filePath = resolveObjectPath(pathOptions, input.objectKey)
       await mkdir(path.dirname(filePath), { recursive: true })
 
       if (input.body instanceof Blob) {
@@ -79,7 +101,7 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
     },
 
     async deleteObject(objectKey: string): Promise<void> {
-      const filePath = resolveObjectPath(basePath, objectKey)
+      const filePath = resolveObjectPath(pathOptions, objectKey)
       await unlink(filePath).catch(() => undefined)
     },
 
@@ -88,7 +110,7 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
     },
 
     async headObject(objectKey: string): Promise<HeadObjectResult | null> {
-      const filePath = resolveObjectPath(basePath, objectKey)
+      const filePath = resolveObjectPath(pathOptions, objectKey)
       try {
         const fileStat = await stat(filePath)
         if (!fileStat.isFile()) {
@@ -106,11 +128,14 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
   }
 }
 
-export async function readLocalObject(basePath: string, objectKey: string): Promise<{
+export async function readLocalObject(
+  options: LocalStoragePathOptions,
+  objectKey: string,
+): Promise<{
   stream: Readable
   size: number
 } | null> {
-  const filePath = resolveObjectPath(basePath, objectKey)
+  const filePath = resolveObjectPath(options, objectKey)
   try {
     const fileStat = await stat(filePath)
     if (!fileStat.isFile()) {

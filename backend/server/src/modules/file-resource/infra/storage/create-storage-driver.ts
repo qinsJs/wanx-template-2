@@ -5,7 +5,7 @@ import {
   createAliOssStorageDriver,
   type AliOssStorageConfig,
 } from '#/modules/file-resource/infra/storage/alioss-storage-driver.js'
-import { createLocalStorageDriver } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import { createLocalStorageDriver, type LocalStoragePathOptions } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
 import { mountLocalStorageHttp } from '#/modules/file-resource/infra/storage/mount-local-storage-http.js'
 
 export interface StorageRuntime {
@@ -16,8 +16,7 @@ export interface StorageRuntime {
 export interface StorageDriverFactoryOptions {
   driver: FileResourceDriver
   uploadTtlSeconds: number
-  local: {
-    basePath: string
+  local: LocalStoragePathOptions & {
     localFileStorageBaseUrl: string
   }
   alioss: AliOssStorageConfig
@@ -33,14 +32,22 @@ export function createStorageRuntime(options: StorageDriverFactoryOptions): Stor
         basePath: options.local.basePath,
         localFileStorageBaseUrl: options.local.localFileStorageBaseUrl,
         uploadTtlSeconds: options.uploadTtlSeconds,
+        public: options.local.public,
+        private: options.local.private,
       })
+
+      const localPathOptions: LocalStoragePathOptions = {
+        basePath: options.local.basePath,
+        public: options.local.public,
+        private: options.local.private,
+      }
 
       return {
         driver,
         mount(api) {
           mountLocalStorageHttp({
             api,
-            basePath: options.local.basePath,
+            localPathOptions,
             storageDriver: driver,
             uploadSessionStore: options.uploadSessionStore,
             authSessionStore: options.authSessionStore,

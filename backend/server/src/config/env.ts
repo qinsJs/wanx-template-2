@@ -40,10 +40,11 @@ export const env = {
   fileResourceDriver: readString('FILE_RESOURCE_DRIVER'),
   localFileStorageBaseUrl: readString('LOCAL_FILE_STORAGE_BASE_URL'),
 
+  publicUploadPrefix: readString('PUBLIC_UPLOAD_PREFIX'),
+  privateUploadPrefix: readString('PRIVATE_UPLOAD_PREFIX'),
+
   aliossAccessKeyId: readString('ALIOSS_ACCESS_KEY_ID'),
   aliossAccessKeySecret: readString('ALIOSS_ACCESS_KEY_SECRET'),
-  aliossPublicUploadPrefix: readString('ALIOSS_PUBLIC_UPLOAD_PREFIX'),
-  aliossPrivateUploadPrefix: readString('ALIOSS_PRIVATE_UPLOAD_PREFIX'),
   aliossPublicBucket: readString('ALIOSS_PUBLIC_BUCKET'),
   aliossPublicEndpoint: readString('ALIOSS_PUBLIC_ENDPOINT'),
   aliossPublicCdnDomain: readString('ALIOSS_PUBLIC_CDN_DOMAIN'),

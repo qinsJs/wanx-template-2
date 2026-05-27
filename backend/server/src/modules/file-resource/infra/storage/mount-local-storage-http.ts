@@ -10,11 +10,11 @@ import {
 } from '@wanx/domain'
 import { appError } from '#/error/factory.js'
 import { resolveRequestAuth } from '#/middleware/require-auth.js'
-import { readLocalObject } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import { readLocalObject, type LocalStoragePathOptions } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
 
 export interface MountLocalStorageHttpOptions {
   api: Hono
-  basePath: string
+  localPathOptions: LocalStoragePathOptions
   storageDriver: IStorageDriver
   uploadSessionStore: IUploadSessionStore
   authSessionStore: IAuthSessionStore
@@ -23,7 +23,7 @@ export interface MountLocalStorageHttpOptions {
 
 /** 本地存储的 HTTP 承载：响应 driver 返回的 uploadUrl / getObjectUrl，不属于 FileResourceAction。 */
 export function mountLocalStorageHttp(options: MountLocalStorageHttpOptions): void {
-  const { api, basePath, storageDriver, uploadSessionStore, authSessionStore, fileResourceRepo } = options
+  const { api, localPathOptions, storageDriver, uploadSessionStore, authSessionStore, fileResourceRepo } = options
 
   api.put(`${LOCAL_STORAGE_OBJECT_PATH}/:objectKey{.+}`, async (c) => {
     const objectKey = decodeURIComponent(c.req.param('objectKey'))
@@ -73,7 +73,7 @@ export function mountLocalStorageHttp(options: MountLocalStorageHttpOptions): vo
       }
     }
 
-    const file = await readLocalObject(basePath, objectKey)
+    const file = await readLocalObject(localPathOptions, objectKey)
     if (!file) {
       throw appError.notFound()
     }
