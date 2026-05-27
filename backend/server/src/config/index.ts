@@ -40,6 +40,7 @@ function readAppName(): string {
 
 const appName = readAppName()
 const serverPort = env.serverPort ?? 52611
+const apiPrefix = '/api'
 const publicUploadPrefix = resolveStoragePrefix(env.publicUploadPrefix, appName)
 const privateUploadPrefix = resolveStoragePrefix(env.privateUploadPrefix, appName)
 const publicUploadDir = `${publicUploadPrefix}/open`
@@ -52,7 +53,7 @@ export const config = {
   isProd: env.isProd,
   server: {
     port: serverPort,
-    apiPrefix: '/api',
+    apiPrefix,
     corsExtraOrigins: readExtraCorsOrigins(env.corsOrigins),
   },
   redis: {
@@ -99,8 +100,10 @@ export const config = {
     },
     local: {
       basePath: './uploads',
-      localFileStorageBaseUrl:
-        env.localFileStorageBaseUrl ?? `http://127.0.0.1:${serverPort}/api`,
+      uploadDomain: env.localFileStorageUploadDomain,
+      resourcePrefix: env.localFileStorageResourcePrefix,
+      serverPort,
+      apiPrefix,
       public: {
         uploadDir: publicUploadDir,
       },

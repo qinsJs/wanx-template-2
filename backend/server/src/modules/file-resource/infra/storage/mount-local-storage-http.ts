@@ -1,7 +1,6 @@
 import type { Hono } from 'hono'
 import { Readable } from 'node:stream'
 import {
-  LOCAL_STORAGE_OBJECT_PATH,
   UPLOAD_SESSION_ID_HEADER,
   type IAuthSessionStore,
   type IFileResourceRepository,
@@ -10,22 +9,31 @@ import {
 } from '@wanx/domain'
 import { appError } from '#/error/factory.js'
 import { resolveRequestAuth } from '#/middleware/require-auth.js'
-import { readLocalObject, type LocalStoragePathOptions } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import {
+  readLocalObject,
+  type LocalStorageHttpConfig,
+} from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import {
+  LOCAL_STORAGE_FILES_HTTP_PATH,
+  LOCAL_STORAGE_UPLOAD_HTTP_PATH,
+  usesExternalResourceAccess,
+} from '#/modules/file-resource/infra/storage/local-storage-url.js'
+import { resolveObjectKeyFromPhysicalPath } from '#/modules/file-resource/infra/storage/storage-path.js'
 
 export interface MountLocalStorageHttpOptions {
   api: Hono
-  localPathOptions: LocalStoragePathOptions
+  local: LocalStorageHttpConfig
   storageDriver: IStorageDriver
   uploadSessionStore: IUploadSessionStore
   authSessionStore: IAuthSessionStore
   fileResourceRepo: IFileResourceRepository
 }
 
-/** 本地存储的 HTTP 承载：响应 driver 返回的 uploadUrl / getObjectUrl，不属于 FileResourceAction。 */
+/** 本地存储 HTTP：PUT 上传；未配置 resourcePrefix 时额外挂载 GET fallback。 */
 export function mountLocalStorageHttp(options: MountLocalStorageHttpOptions): void {
-  const { api, localPathOptions, storageDriver, uploadSessionStore, authSessionStore, fileResourceRepo } = options
+  const { api, local, storageDriver, uploadSessionStore, authSessionStore, fileResourceRepo } = options
 
-  api.put(`${LOCAL_STORAGE_OBJECT_PATH}/:objectKey{.+}`, async (c) => {
+  api.put(`${LOCAL_STORAGE_UPLOAD_HTTP_PATH}/:objectKey{.+}`, async (c) => {
     const objectKey = decodeURIComponent(c.req.param('objectKey'))
     const uploadId = c.req.header(UPLOAD_SESSION_ID_HEADER)
     if (!uploadId) {
@@ -59,8 +67,21 @@ export function mountLocalStorageHttp(options: MountLocalStorageHttpOptions): vo
     return c.body(null, 204)
   })
 
-  api.get(`${LOCAL_STORAGE_OBJECT_PATH}/:objectKey{.+}`, async (c) => {
-    const objectKey = decodeURIComponent(c.req.param('objectKey'))
+  if (usesExternalResourceAccess(local.resourcePrefix)) {
+    return
+  }
+
+  api.get(`${LOCAL_STORAGE_FILES_HTTP_PATH}/:physicalPath{.+}`, async (c) => {
+    const physicalPath = decodeURIComponent(c.req.param('physicalPath'))
+    const objectKey = resolveObjectKeyFromPhysicalPath(
+      physicalPath,
+      local.public.uploadDir,
+      local.private.uploadDir,
+    )
+    if (!objectKey) {
+      throw appError.notFound()
+    }
+
     const resource = await fileResourceRepo.findByObjectKey(objectKey)
     if (!resource || resource.status !== 'completed') {
       throw appError.notFound()
@@ -73,7 +94,7 @@ export function mountLocalStorageHttp(options: MountLocalStorageHttpOptions): vo
       }
     }
 
-    const file = await readLocalObject(localPathOptions, objectKey)
+    const file = await readLocalObject(local, objectKey)
     if (!file) {
       throw appError.notFound()
     }

@@ -1,5 +1,4 @@
 export {
-  LOCAL_STORAGE_OBJECT_PATH,
   MAX_AVATAR_UPLOAD_SIZE,
   UPLOAD_SESSION_ID_HEADER,
 } from '@wanx/domain'

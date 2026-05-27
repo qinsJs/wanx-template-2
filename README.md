@@ -54,7 +54,7 @@ pnpm dev
 | 根目录 `package.json` → `name` | monorepo 名称 |
 | `backend/drizzle-pg/.env` | Drizzle 迁移工具用的 `DATABASE_URL`（可与 server 相同） |
 | `backend/server/.env` → `IS_PROD` | 本地开发设为 `false` 以放行内网 CORS |
-| `backend/server/.env` → `LOCAL_FILE_STORAGE_BASE_URL` | local 存储对外访问根 URL（默认 `http://127.0.0.1:{SERVER_PORT}/api`） |
+| `backend/server/.env` → local 存储 | `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN`、`LOCAL_FILE_STORAGE_RESOURCE_PREFIX`（均可选，留空走内置逻辑） |
 
 ---
 
@@ -79,6 +79,21 @@ frontend/
 - 私有资源：`{privateUploadPrefix}/protect/{scene}/{date}/{uuid}.ext`
 
 其中 `publicUploadPrefix` / `privateUploadPrefix` 来自环境变量，未配置时使用 `APP_NAME`。数据库与 API 中的 `objectKey` 仍为 `{scene}/{date}/{uuid}.ext`（不含前缀），由存储驱动在读写时拼接。
+
+### local 存储 URL
+
+仅两项**可选** env，留空时由系统按 `SERVER_PORT` + `apiPrefix` 自动拼接，无需手动对齐路径：
+
+| 变量 | 作用 | 留空时 |
+|------|------|--------|
+| `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN` | 上传 URL 的域名前缀 | `http://127.0.0.1:{SERVER_PORT}` |
+| `LOCAL_FILE_STORAGE_RESOURCE_PREFIX` | 资源访问前缀（openresty / nginx） | Node 挂载 `GET /api/files/...` |
+
+响应 URL 规则：
+
+- **上传**：`{uploadDomain}{apiPrefix}/storage/objects/{objectKey}`
+- **访问（有 resourcePrefix）**：`{resourcePrefix}/{uploadDir}/{objectKey}`，Node 不挂载读文件
+- **访问（无 resourcePrefix）**：`{uploadDomain}{apiPrefix}/files/{uploadDir}/{objectKey}`，Node fallback 读盘
 
 ## 环境变量参考
 

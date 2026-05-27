@@ -5,7 +5,10 @@ import {
   createAliOssStorageDriver,
   type AliOssStorageConfig,
 } from '#/modules/file-resource/infra/storage/alioss-storage-driver.js'
-import { createLocalStorageDriver, type LocalStoragePathOptions } from '#/modules/file-resource/infra/storage/local-storage-driver.js'
+import {
+  createLocalStorageDriver,
+  type LocalStorageHttpConfig,
+} from '#/modules/file-resource/infra/storage/local-storage-driver.js'
 import { mountLocalStorageHttp } from '#/modules/file-resource/infra/storage/mount-local-storage-http.js'
 
 export interface StorageRuntime {
@@ -16,9 +19,7 @@ export interface StorageRuntime {
 export interface StorageDriverFactoryOptions {
   driver: FileResourceDriver
   uploadTtlSeconds: number
-  local: LocalStoragePathOptions & {
-    localFileStorageBaseUrl: string
-  }
+  local: LocalStorageHttpConfig
   alioss: AliOssStorageConfig
   uploadSessionStore: IUploadSessionStore
   authSessionStore: IAuthSessionStore
@@ -28,26 +29,19 @@ export interface StorageDriverFactoryOptions {
 export function createStorageRuntime(options: StorageDriverFactoryOptions): StorageRuntime {
   switch (options.driver) {
     case 'local': {
-      const driver = createLocalStorageDriver({
-        basePath: options.local.basePath,
-        localFileStorageBaseUrl: options.local.localFileStorageBaseUrl,
-        uploadTtlSeconds: options.uploadTtlSeconds,
-        public: options.local.public,
-        private: options.local.private,
-      })
+      const localConfig = options.local
 
-      const localPathOptions: LocalStoragePathOptions = {
-        basePath: options.local.basePath,
-        public: options.local.public,
-        private: options.local.private,
-      }
+      const driver = createLocalStorageDriver({
+        ...localConfig,
+        uploadTtlSeconds: options.uploadTtlSeconds,
+      })
 
       return {
         driver,
         mount(api) {
           mountLocalStorageHttp({
             api,
-            localPathOptions,
+            local: localConfig,
             storageDriver: driver,
             uploadSessionStore: options.uploadSessionStore,
             authSessionStore: options.authSessionStore,

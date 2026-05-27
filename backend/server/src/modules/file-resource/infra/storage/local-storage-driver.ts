@@ -3,31 +3,34 @@ import { mkdir, stat, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import {
-  LOCAL_STORAGE_OBJECT_PATH,
   type CreateUploadTokenParams,
   type HeadObjectResult,
   type IStorageDriver,
   type PutObjectParams,
   type UploadTokenResult,
 } from '@wanx/domain'
+import {
+  buildAccessObjectUrlForKey,
+  buildUploadObjectUrl,
+  type LocalStorageUrlContext,
+} from '#/modules/file-resource/infra/storage/local-storage-url.js'
 import { resolveUploadDirForObjectKey } from '#/modules/file-resource/infra/storage/storage-path.js'
 
 export interface LocalStorageUploadDirConfig {
   uploadDir: string
 }
 
-export interface LocalStorageDriverOptions {
+export interface LocalStoragePathOptions {
   basePath: string
-  localFileStorageBaseUrl: string
-  uploadTtlSeconds: number
   public: LocalStorageUploadDirConfig
   private: LocalStorageUploadDirConfig
 }
 
-export type LocalStoragePathOptions = Pick<
-  LocalStorageDriverOptions,
-  'basePath' | 'public' | 'private'
->
+export interface LocalStorageHttpConfig extends LocalStoragePathOptions, LocalStorageUrlContext {}
+
+export interface LocalStorageDriverOptions extends LocalStorageHttpConfig {
+  uploadTtlSeconds: number
+}
 
 function resolveObjectPath(options: LocalStoragePathOptions, objectKey: string): string {
   const uploadDir = resolveUploadDirForObjectKey(
@@ -42,17 +45,8 @@ function resolveObjectPath(options: LocalStoragePathOptions, objectKey: string):
   return path.join(options.basePath, uploadDir, normalized)
 }
 
-export function encodeStorageObjectKey(objectKey: string): string {
-  return objectKey.split('/').map(encodeURIComponent).join('/')
-}
-
-export function buildStorageObjectUrl(localFileStorageBaseUrl: string, objectKey: string): string {
-  const encoded = encodeStorageObjectKey(objectKey)
-  return `${localFileStorageBaseUrl}${LOCAL_STORAGE_OBJECT_PATH}/${encoded}`
-}
-
 export function createLocalStorageDriver(options: LocalStorageDriverOptions): IStorageDriver {
-  const { localFileStorageBaseUrl, uploadTtlSeconds } = options
+  const { uploadTtlSeconds, ...urlContext } = options
   const pathOptions: LocalStoragePathOptions = {
     basePath: options.basePath,
     public: options.public,
@@ -61,13 +55,12 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
 
   return {
     async createUploadToken(input: CreateUploadTokenParams): Promise<UploadTokenResult> {
-      // scene 供 OSS 等驱动选择 bucket/前缀；本地 objectKey 已含 scene 段
       void input.scene
 
       return {
         provider: 'local',
         objectKey: input.objectKey,
-        uploadUrl: buildStorageObjectUrl(localFileStorageBaseUrl, input.objectKey),
+        uploadUrl: buildUploadObjectUrl(urlContext, input.objectKey),
         method: 'PUT',
         headers: {
           'Content-Type': input.mimeType,
@@ -106,7 +99,7 @@ export function createLocalStorageDriver(options: LocalStorageDriverOptions): IS
     },
 
     async getObjectUrl(objectKey: string): Promise<string> {
-      return buildStorageObjectUrl(localFileStorageBaseUrl, objectKey)
+      return buildAccessObjectUrlForKey(urlContext, pathOptions, objectKey)
     },
 
     async headObject(objectKey: string): Promise<HeadObjectResult | null> {
