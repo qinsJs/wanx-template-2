@@ -29,7 +29,7 @@ export function createApp(modules: ServerModule[], options: CreateAppOptions = {
     mod.mount(api)
   }
 
-  hono.get('/', (c) => c.text('wanx-template-2 server'))
+  hono.get('/', (c) => c.text(`${options.appName ?? 'server'} api`))
   hono.route(apiPrefix, api)
 
   return {

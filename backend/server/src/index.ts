@@ -13,17 +13,17 @@ const database = await createDatabaseRuntime()
 const { repos, authUserUnitOfWork } = database
 const redis = await connectRedis()
 
-const authSessionStore = new RedisAuthSessionStore(redis, config.name)
+const authSessionStore = new RedisAuthSessionStore(redis, config.app.name)
 
 const captchaModule = createCaptchaModule({
   redis,
-  redisKeyPrefix: config.name,
+  redisKeyPrefix: config.app.name,
   ...config.captcha,
 })
 const userModule = createUserModule(repos)
 const fileResourceModule = createFileResourceModule({
   redis,
-  redisKeyPrefix: config.name,
+  redisKeyPrefix: config.app.name,
   repos,
   authSessionStore,
   fileResource: config.fileResource,
@@ -33,7 +33,7 @@ const authModule = createAuthModule({
   authRepo: repos.authUserRepo,
   authUserUnitOfWork,
   captchaModule,
-  redisKeyPrefix: config.name,
+  redisKeyPrefix: config.app.name,
   sessionTtlSeconds: config.auth.sessionTtlSeconds,
   sessionStore: authSessionStore,
 })
@@ -42,6 +42,7 @@ userModule.bindAuth(authModule)
 
 const app = await bootstrapApp([captchaModule, userModule, fileResourceModule, authModule], {
   apiPrefix: config.server.apiPrefix,
+  appName: config.app.name,
   isProd: config.isProd,
   cors: config.server.corsExtraOrigins.length
     ? { extraOrigins: config.server.corsExtraOrigins }

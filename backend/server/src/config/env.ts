@@ -21,7 +21,11 @@ function readBoolean(key: string, defaultValue: boolean): boolean {
 }
 
 export const env = {
+  appName: readString('APP_NAME'),
   isProd: readBoolean('IS_PROD', true),
+  serverPort: readNumber('SERVER_PORT'),
+  corsOrigins: readString('CORS_ORIGINS'),
+
   dbDriver: readString('DB_DRIVER'),
   databaseUrl: readString('DATABASE_URL'),
   sqliteFile: readString('SQLITE_FILE'),
@@ -38,6 +42,8 @@ export const env = {
 
   aliossAccessKeyId: readString('ALIOSS_ACCESS_KEY_ID'),
   aliossAccessKeySecret: readString('ALIOSS_ACCESS_KEY_SECRET'),
+  aliossPublicUploadPrefix: readString('ALIOSS_PUBLIC_UPLOAD_PREFIX'),
+  aliossPrivateUploadPrefix: readString('ALIOSS_PRIVATE_UPLOAD_PREFIX'),
   aliossPublicBucket: readString('ALIOSS_PUBLIC_BUCKET'),
   aliossPublicEndpoint: readString('ALIOSS_PUBLIC_ENDPOINT'),
   aliossPublicCdnDomain: readString('ALIOSS_PUBLIC_CDN_DOMAIN'),
@@ -45,6 +51,4 @@ export const env = {
   aliossPrivateEndpoint: readString('ALIOSS_PRIVATE_ENDPOINT'),
   aliossPrivateCdnDomain: readString('ALIOSS_PRIVATE_CDN_DOMAIN'),
   aliossPrivateCdnAuthKey: readString('ALIOSS_PRIVATE_CDN_AUTH_KEY'),
-  aliossUploadPrefix: readString('ALIOSS_UPLOAD_PREFIX'),
-  corsOrigins: readString('CORS_ORIGINS'),
 } as const

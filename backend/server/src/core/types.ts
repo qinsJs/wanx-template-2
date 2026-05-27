@@ -10,6 +10,7 @@ export interface ServerModule {
 
 export interface CreateAppOptions {
   apiPrefix?: string
+  appName?: string
   /** 默认 true（生产）；开发请设 IS_PROD=false */
   isProd?: boolean
   cors?: {
