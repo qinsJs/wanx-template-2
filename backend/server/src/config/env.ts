@@ -38,6 +38,7 @@ export const env = {
   redisDatabase: readNumber('REDIS_DATABASE'),
 
   fileResourceDriver: readString('FILE_RESOURCE_DRIVER'),
+  localFileStorageBasePath: readString('LOCAL_FILE_STORAGE_BASE_PATH'),
   localFileStorageUploadDomain: readString('LOCAL_FILE_STORAGE_UPLOAD_DOMAIN'),
   localFileStorageResourcePrefix: readString('LOCAL_FILE_STORAGE_RESOURCE_PREFIX'),
 

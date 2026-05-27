@@ -54,7 +54,7 @@ pnpm dev
 | 根目录 `package.json` → `name` | monorepo 名称 |
 | `backend/drizzle-pg/.env` | Drizzle 迁移工具用的 `DATABASE_URL`（可与 server 相同） |
 | `backend/server/.env` → `IS_PROD` | 本地开发设为 `false` 以放行内网 CORS |
-| `backend/server/.env` → local 存储 | `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN`、`LOCAL_FILE_STORAGE_RESOURCE_PREFIX`（均可选，留空走内置逻辑） |
+| `backend/server/.env` → local 存储 | `LOCAL_FILE_STORAGE_BASE_PATH`（Docker 建议配置）、`LOCAL_FILE_STORAGE_UPLOAD_DOMAIN`、`LOCAL_FILE_STORAGE_RESOURCE_PREFIX` |
 
 ---
 
@@ -82,12 +82,15 @@ frontend/
 
 ### local 存储 URL
 
-仅两项**可选** env，留空时由系统按 `SERVER_PORT` + `apiPrefix` 自动拼接，无需手动对齐路径：
+仅以下 env 影响 local 对外 URL 与落盘；留空时由系统按内置规则处理：
 
 | 变量 | 作用 | 留空时 |
 |------|------|--------|
+| `LOCAL_FILE_STORAGE_BASE_PATH` | 文件落盘根目录 | `./uploads` |
 | `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN` | 上传 URL 的域名前缀 | `http://127.0.0.1:{SERVER_PORT}` |
 | `LOCAL_FILE_STORAGE_RESOURCE_PREFIX` | 资源访问前缀（openresty / nginx） | Node 挂载 `GET /api/storage/files/...` |
+
+Docker 部署 local 存储时，建议将 `LOCAL_FILE_STORAGE_BASE_PATH` 设为 volume 挂载的绝对路径（如 `/data/uploads`），并与 openresty `alias` 保持一致。
 
 响应 URL 规则：
 

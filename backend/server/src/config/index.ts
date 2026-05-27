@@ -99,7 +99,7 @@ export const config = {
       },
     },
     local: {
-      basePath: './uploads',
+      basePath: env.localFileStorageBasePath ?? './uploads',
       uploadDomain: env.localFileStorageUploadDomain,
       resourcePrefix: env.localFileStorageResourcePrefix,
       serverPort,

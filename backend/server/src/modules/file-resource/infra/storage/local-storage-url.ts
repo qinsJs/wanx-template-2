@@ -14,6 +14,7 @@
  *
  * ## env 与 URL
  *
+ * - `LOCAL_FILE_STORAGE_BASE_PATH`：落盘根目录，留空 → `./uploads`
  * - `LOCAL_FILE_STORAGE_UPLOAD_DOMAIN`：上传 URL 的域名，留空 → `http://127.0.0.1:{SERVER_PORT}`
  * - `LOCAL_FILE_STORAGE_RESOURCE_PREFIX`：访问 URL 前缀（openresty / nginx），留空 → Node 走 `/storage/files`
  *
